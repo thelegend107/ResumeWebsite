@@ -118,7 +118,7 @@ defineProps({
 
 .employer {
   margin-top: 0.15rem;
-  color: var(--muted);
+  font-size: var(--type-lead);
   font-weight: var(--weight-medium);
 }
 
@@ -166,6 +166,11 @@ defineProps({
   h3,
   .employer {
     display: inline;
+  }
+
+  .employer {
+    color: var(--muted);
+    font-size: inherit;
   }
 
   .employer::before {

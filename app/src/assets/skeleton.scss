@@ -20,6 +20,16 @@
     margin-top: 4.5rem;
   }
 
+  &.statement {
+    height: calc(var(--type-statement) * 0.8);
+    margin-block: calc(var(--type-statement) * 0.25);
+    margin-bottom: calc(var(--type-statement) * 0.5);
+
+    + i.heading {
+      margin-top: calc(4.5rem + var(--type-statement) * 0.25);
+    }
+  }
+
   &.photo {
     width: 104px;
     height: 104px;
@@ -80,6 +90,12 @@
 
   .skeleton i.photo {
     grid-row: span 2;
+  }
+}
+
+@media (min-width: 43.75em) {
+  .skeleton i.extra {
+    display: none;
   }
 }
 
