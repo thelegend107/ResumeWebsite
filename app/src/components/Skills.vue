@@ -30,11 +30,10 @@ const groups = uniqueArray(props.skills.map((x) => x.type)).map((type) => ({
 
 <style lang="scss" scoped>
 .group {
-  padding: 1rem 0;
-  border-top: 1px solid var(--line);
-
-  &:last-child {
-    border-bottom: 1px solid var(--line);
+  & + & {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -75,9 +74,10 @@ li {
   }
 
   .group,
-  .group:last-child {
+  .group + .group {
     display: grid;
     grid-template-columns: 95pt minmax(0, 1fr);
+    margin: 0;
     padding: 1.5pt 0;
     border: 0;
   }

@@ -26,6 +26,10 @@
   --gutter: max(0px, (100vw - var(--sidebar-width) - var(--content-width)) / 2);
   --photo: clamp(5.25rem, 26.5vw, 6.5rem);
 
+  --radius-surface: 16px;
+  --radius-control: 10px;
+  --radius-note: 6px;
+
   --weight-medium: 550;
   --weight-bold: 700;
   --weight-display: 800;
