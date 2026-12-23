@@ -58,6 +58,13 @@ const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').r
   }
 }
 
+@media screen and (min-width: 43.75em) and (max-width: 62.4375em) {
+  .email {
+    flex-basis: auto;
+    margin-right: 1.5rem;
+  }
+}
+
 .icon {
   display: grid;
   place-items: center;

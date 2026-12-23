@@ -11,7 +11,7 @@ defineProps({
   <section>
     <h2>Education</h2>
     <ul class="rows">
-      <li v-for="education in educations" :key="education.id">
+      <li v-for="education in educations" :key="education.id" class="entry">
         <p class="dates">{{ displayDateRange(education.startDate, education.endDate) }}</p>
         <div>
           <h3>{{ education.school }}</h3>

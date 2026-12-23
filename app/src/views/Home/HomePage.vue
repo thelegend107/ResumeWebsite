@@ -90,7 +90,7 @@ async function retry() {
   top: 0.75rem;
   left: 0.75rem;
   z-index: 2;
-  padding: 0.6rem 1rem;
+  padding: 0.5rem 1rem;
   border-radius: 10px;
   background: var(--text);
   color: var(--ground);
@@ -124,16 +124,25 @@ async function retry() {
   main {
     display: grid;
     gap: var(--section-gap);
-    max-width: 62rem;
+    max-width: var(--content-width);
     padding: 2.5rem 1.25rem 4rem;
+  }
+}
+
+@media screen and (min-width: 43.75em) and (max-width: 62.4375em) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    main {
+      grid-column: 1 / -1;
+    }
   }
 }
 
 @media screen and (min-width: 62.5em) {
   .layout {
-    --gutter: max(0px, (100vw - 90rem) / 2);
     display: grid;
-    grid-template-columns: calc(21rem + var(--gutter)) minmax(0, 1fr);
+    grid-template-columns: calc(var(--sidebar-width) + var(--gutter)) minmax(0, 1fr);
 
     main {
       padding: 4rem clamp(2.5rem, 6vw, 6rem) 6rem;
