@@ -3,7 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from './views/Home/HomePage.vue'
 import { loadResume } from './resume'
 
-const HOME_TITLE = 'Moe Ayoub - Online Resume'
+const HOME_TITLE = 'Moe Ayoub - Full-Stack Engineer Resume'
 const ErrorPage = () => import('./views/ErrorPage.vue')
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')

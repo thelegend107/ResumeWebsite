@@ -1,9 +1,6 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup>
-import SvgIcon from '@jamescoyle/vue-icon'
-import { controlIconSize, getSkillLogo } from '../icons'
 import { uniqueArray } from '../utils'
-import IconNextJs from './Icons/IconNextJs.vue'
 
 const props = defineProps({
   skills: { type: Array, required: true }
@@ -23,16 +20,7 @@ const groups = uniqueArray(props.skills.map((x) => x.type)).map((type) => ({
         <dt>{{ group.type }}</dt>
         <dd>
           <ul>
-            <li v-for="name in group.names" :key="name">
-              <IconNextJs v-if="name.toLowerCase() === 'next.js'" />
-              <svg-icon
-                v-else-if="getSkillLogo(name)"
-                type="mdi"
-                :path="getSkillLogo(name)"
-                :size="controlIconSize"
-              />
-              <span>{{ name }}</span>
-            </li>
+            <li v-for="name in group.names" :key="name">{{ name }}</li>
           </ul>
         </dd>
       </div>
@@ -68,15 +56,7 @@ ul {
 }
 
 li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   font-weight: var(--weight-medium);
-}
-
-svg {
-  flex: none;
-  color: var(--muted);
 }
 
 @media screen and (min-width: 43.75em) {
@@ -119,10 +99,6 @@ svg {
     &:not(:last-child)::after {
       content: ', ';
     }
-  }
-
-  svg {
-    display: none;
   }
 }
 </style>
