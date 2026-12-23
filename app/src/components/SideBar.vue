@@ -165,7 +165,7 @@ const print = () => window.print()
 
     <div class="actions">
       <button class="btn solid" @click="print">
-        <svg-icon type="mdi" :path="icons.pdf" :size="controlIconSize" />
+        <svg-icon type="mdi" :path="icons.save" :size="controlIconSize" />
         Save as PDF
       </button>
       <button
