@@ -1,9 +1,11 @@
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import SvgIcon from '@jamescoyle/vue-icon'
 import SocialStack from './SocialStack.vue'
 import IconSwap from './IconSwap.vue'
+import SaveIcon from './SaveIcon.vue'
 import { controlIconSize, icons } from '../icons'
+import { repaintFrom } from '../reveal'
 import { theme, toggleTheme } from '../theme'
 import { getGravatarUrl, getUserInfo } from '../utils'
 
@@ -17,7 +19,13 @@ const fullName = props.user.firstName + ' ' + props.user.lastName
 
 // Special Request :*
 const loved = ref(false)
-watch(loved, (isLoved) => document.documentElement.toggleAttribute('data-loved', isLoved))
+
+function toggleLove(event) {
+  repaintFrom(event, () => {
+    loved.value = !loved.value
+    document.documentElement.toggleAttribute('data-loved', loved.value)
+  })
+}
 
 const userLogin = ref(null)
 getUserInfo()
@@ -33,6 +41,12 @@ getGravatarUrl(props.user.email, 400)
 const initials = [props.user.firstName, props.user.lastName].map((x) => x?.[0]).join('')
 
 const active = ref(props.sections[0]?.id)
+const activeIndex = computed(() =>
+  Math.max(
+    0,
+    props.sections.findIndex((x) => x.id === active.value)
+  )
+)
 const chosen = ref(null)
 const CHOICE_HOLD_PX = 48
 let restingY = 0
@@ -66,11 +80,28 @@ function updateActive() {
 
 // On phones the section bar scrolls sideways: keep the active link in view
 const nav = ref(null)
+const bar = ref(null)
+
+function placeBar() {
+  const link = nav.value?.querySelector('.active')
+  if (!link) return
+
+  const inset = parseFloat(getComputedStyle(link).paddingLeft)
+  const width = link.offsetWidth - inset * 2
+  bar.value = { transform: `translateX(${link.offsetLeft + inset}px) scaleX(${width})` }
+}
+
+function onResize() {
+  updateActive()
+  placeBar()
+}
+
 watch(active, async () => {
   await nextTick()
   const link = nav.value?.querySelector('.active')
   if (!link) return
 
+  placeBar()
   const isMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   nav.value.scrollTo({
     left: link.offsetLeft - 20,
@@ -85,22 +116,24 @@ onMounted(() => {
   const isNewVisit = performance.getEntriesByType('navigation')[0]?.type === 'navigate'
   if (linked && isNewVisit) choose(linked.id)
   updateActive()
+  placeBar()
+  document.fonts.ready.then(placeBar)
   scrollGestures.forEach((x) => window.addEventListener(x, startGesture, { passive: true }))
   window.addEventListener('scroll', updateActive, { passive: true })
-  window.addEventListener('resize', updateActive)
+  window.addEventListener('resize', onResize)
 })
 onUnmounted(() => {
   scrollGestures.forEach((x) => window.removeEventListener(x, startGesture))
   window.removeEventListener('scroll', updateActive)
-  window.removeEventListener('resize', updateActive)
+  window.removeEventListener('resize', onResize)
 })
 
 const print = () => window.print()
 </script>
 
 <template>
-  <header class="sidebar">
-    <div class="identity">
+  <header class="sidebar frame contours">
+    <div class="identity arrives">
       <div class="photo">
         <span v-if="isPhotoMissing" class="initials" aria-hidden="true">{{ initials }}</span>
         <img
@@ -116,7 +149,7 @@ const print = () => window.print()
           :class="{ loved }"
           aria-label="Love"
           :aria-pressed="loved"
-          @click="loved = !loved"
+          @click="toggleLove"
         >
           <IconSwap
             :from="icons.heartOutline"
@@ -133,21 +166,27 @@ const print = () => window.print()
       <SocialStack :links="links" />
     </div>
 
-    <nav ref="nav" aria-label="Sections">
+    <nav
+      ref="nav"
+      aria-label="Sections"
+      :style="{ '--stop': activeIndex, '--last-stop': Math.max(1, sections.length - 1) }"
+    >
+      <span class="rail" aria-hidden="true"></span>
       <router-link
-        v-for="section in sections"
+        v-for="(section, index) in sections"
         :key="section.id"
         :to="{ hash: '#' + section.id }"
-        :class="{ active: active === section.id }"
+        :class="{ active: active === section.id, reached: index <= activeIndex }"
         :aria-current="active === section.id ? 'location' : null"
         @click="choose(section.id)"
         >{{ section.label }}</router-link
       >
+      <span v-if="bar" class="bar" :style="bar" aria-hidden="true"></span>
     </nav>
 
-    <div class="actions">
-      <button class="btn" @click="print">
-        <svg-icon type="mdi" :path="icons.pdf" :size="controlIconSize" />
+    <div class="actions arrives">
+      <button class="btn solid" @click="print">
+        <SaveIcon :size="controlIconSize" />
         Save as PDF
       </button>
       <button
@@ -185,8 +224,8 @@ const print = () => window.print()
   .initials {
     display: grid;
     place-items: center;
-    width: 144px;
-    height: 144px;
+    width: var(--photo);
+    height: var(--photo);
     border-radius: 50%;
     background: var(--line);
     object-fit: cover;
@@ -209,14 +248,14 @@ const print = () => window.print()
   height: 44px;
   border: 4px solid var(--panel);
   border-radius: 50%;
-  background: var(--ground);
-  color: var(--muted);
+  background: var(--text);
+  color: var(--panel);
   cursor: pointer;
   --swap-duration: 240ms;
   --swap-scale: 0.6;
-  transition: color 140ms ease;
 
   > span {
+    translate: 0 1px;
     transition: transform 140ms var(--ease-out);
   }
 
@@ -225,8 +264,18 @@ const print = () => window.print()
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover > span {
+        transform: scale(1.1);
+      }
+    }
+
     &:active > span {
       transform: scale(0.9);
+    }
+
+    &.loved > span {
+      animation: heartbeat 700ms ease-in-out 200ms;
     }
   }
 }
@@ -241,7 +290,7 @@ const print = () => window.print()
   }
 
   p {
-    margin-top: 0.6rem;
+    margin-top: 0.5rem;
     font-size: var(--type-lead);
     font-weight: var(--weight-medium);
     line-height: 1.35;
@@ -251,6 +300,11 @@ const print = () => window.print()
 .actions {
   display: flex;
   gap: 0.5rem;
+}
+
+.rail,
+.bar {
+  display: none;
 }
 
 nav a {
@@ -271,10 +325,32 @@ nav a {
   }
 }
 
+.sidebar {
+  --peak: calc(1.25rem + var(--photo) / 2) calc(2rem + var(--photo) / 2);
+}
+
+.actions .icon {
+  --swap-turn: 60deg;
+  --swap-duration: 280ms;
+}
+
 /* Phone and tablet: identity on top, section links stick while scrolling */
 @media screen and (max-width: 62.4375em) {
   .sidebar {
     display: contents;
+
+    &::before,
+    &::after {
+      grid-row: 1 / 3;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: var(--panel);
+    }
   }
 
   .identity {
@@ -283,22 +359,14 @@ nav a {
     align-items: center;
     gap: 1.25rem;
     padding: 2rem 1.25rem 1.25rem;
-    background: var(--panel);
 
     > :last-child {
       grid-column: 1 / -1;
     }
   }
 
-  .photo img,
-  .photo .initials {
-    width: 104px;
-    height: 104px;
-  }
-
   .actions {
-    padding: 0 1.25rem 1.5rem;
-    background: var(--panel);
+    padding: 0 1.25rem 1.25rem;
   }
 
   nav {
@@ -317,8 +385,8 @@ nav a {
     a {
       flex: none;
       min-width: 44px;
-      margin-inline: -0.4rem;
-      padding: 0.8rem 0.4rem;
+      margin-inline: -0.5rem;
+      padding: 0.75rem 0.5rem;
       text-align: center;
 
       &:focus-visible {
@@ -326,14 +394,39 @@ nav a {
       }
 
       &.active {
-        background: linear-gradient(var(--primary) 0 0) center bottom / calc(100% - 0.8rem) 2px
-          no-repeat;
-
         @media (forced-colors: active) {
           text-decoration: underline;
         }
       }
     }
+  }
+
+  .bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 1px;
+    height: 2px;
+    background: var(--primary);
+    transform-origin: left;
+    transition: transform 260ms var(--ease-out);
+  }
+}
+
+@media screen and (min-width: 43.75em) and (max-width: 62.4375em) {
+  .sidebar::before,
+  .sidebar::after {
+    grid-row: 1 / 2;
+    grid-column: 1 / -1;
+  }
+
+  .actions {
+    align-self: end;
+  }
+
+  nav {
+    grid-column: 1 / -1;
   }
 }
 
@@ -347,8 +440,10 @@ nav a {
     height: 100vh;
     height: 100dvh;
     overflow-y: auto;
-    padding: 3rem 2.25rem 2rem calc(2.25rem + var(--gutter));
+    padding: 3rem 2.25rem 2.25rem calc(2.25rem + var(--gutter));
+    --peak: calc(2.25rem + var(--gutter) + var(--photo) / 2) calc(3rem + var(--photo) / 2);
     background: var(--panel);
+    scrollbar-color: var(--line-strong) var(--panel);
   }
 
   .identity {
@@ -356,15 +451,83 @@ nav a {
     gap: 1.5rem;
   }
 
+  .name h1 {
+    font-size: var(--type-name);
+  }
+
   nav {
+    --row: 2.5rem;
+    --dot: 9px;
+    position: relative;
     display: grid;
 
     a {
-      padding: 0.45rem 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      height: var(--row);
+      padding-left: 1.75rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: var(--dot);
+        height: var(--dot);
+        border: 2px solid var(--line-strong);
+        border-radius: 50%;
+        background: var(--panel);
+        transition: border-color 200ms ease;
+      }
+
+      &.reached::before {
+        border-color: var(--primary);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover::before {
+          border-color: var(--text);
+        }
+      }
 
       &.active {
         font-weight: var(--weight-bold);
       }
+    }
+  }
+
+  .rail {
+    display: block;
+    position: absolute;
+    top: calc(var(--row) / 2);
+    bottom: calc(var(--row) / 2);
+    left: calc(var(--dot) / 2 - 1px);
+    width: 2px;
+    background: var(--line);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background: var(--primary);
+      transition: transform 260ms var(--ease-out);
+    }
+
+    &::before {
+      inset: 0;
+      transform: scaleY(calc(var(--stop) / var(--last-stop)));
+      transform-origin: top;
+    }
+
+    &::after {
+      z-index: 1;
+      top: -6.5px;
+      left: -5.5px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      transform: translateY(calc(var(--stop) * var(--row)));
     }
   }
 
@@ -378,11 +541,25 @@ nav a {
     gap: 1.5rem;
     padding-top: 2rem;
   }
+}
 
-  .photo img,
-  .photo .initials {
-    width: 104px;
-    height: 104px;
+@media (prefers-reduced-motion: reduce) {
+  .rail::before,
+  .rail::after,
+  .bar {
+    transition: none;
+  }
+}
+
+@keyframes heartbeat {
+  15%,
+  45% {
+    transform: scale(1.3);
+  }
+
+  30%,
+  60% {
+    transform: scale(1);
   }
 }
 

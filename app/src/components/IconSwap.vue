@@ -28,10 +28,14 @@ defineProps({
       transform var(--swap-duration, 200ms) var(--ease-out);
   }
 
-  &:not(.swapped) > :last-child,
+  &:not(.swapped) > :last-child {
+    opacity: 0;
+    transform: scale(var(--swap-scale, 0.8)) rotate(calc(-1 * var(--swap-turn, 0deg)));
+  }
+
   &.swapped > :first-child {
     opacity: 0;
-    transform: scale(var(--swap-scale, 0.8));
+    transform: scale(var(--swap-scale, 0.8)) rotate(var(--swap-turn, 0deg));
   }
 }
 

@@ -1,5 +1,6 @@
 <script setup>
 import SvgIcon from '@jamescoyle/vue-icon'
+import CopyButton from './CopyButton.vue'
 import { getProfileIcon, profileIconSize } from '../icons'
 
 defineProps({
@@ -12,7 +13,10 @@ const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').r
 <template>
   <ul class="social-stack">
     <li v-for="link in links" :key="link.id" :class="{ email: link.name === 'Email' }">
-      <a v-if="link.name === 'Email'" :href="link.url">{{ readableUrl(link.url) }}</a>
+      <template v-if="link.name === 'Email'">
+        <a :href="link.url">{{ readableUrl(link.url) }}</a>
+        <CopyButton :text="readableUrl(link.url)" label="Copy email address" />
+      </template>
       <a
         v-else
         class="icon"
@@ -39,7 +43,11 @@ const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').r
 }
 
 .email {
+  display: flex;
   flex-basis: 100%;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted);
 
   a {
     display: inline-flex;
@@ -50,15 +58,35 @@ const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').r
   }
 }
 
+@media screen and (min-width: 43.75em) and (max-width: 62.4375em) {
+  .email {
+    flex-basis: auto;
+    margin-right: 1.5rem;
+  }
+}
+
 .icon {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-left: -10px;
-  margin-right: 10px;
-  border-radius: 10px;
+  margin-left: -13px;
+  margin-right: 13px;
+  border-radius: var(--radius-control);
   color: var(--text);
+  transition:
+    transform 140ms var(--ease-out),
+    color 140ms ease;
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
@@ -77,6 +105,7 @@ const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').r
   }
 
   .email {
+    display: block;
     flex-basis: auto;
   }
 
