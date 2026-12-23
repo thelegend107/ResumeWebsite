@@ -200,8 +200,7 @@ const print = () => window.print()
   background: var(--ground);
   color: var(--muted);
   cursor: pointer;
-  --swap-duration: 320ms;
-  --swap-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --swap-duration: 240ms;
   --swap-scale: 0.6;
   transition: color 140ms ease;
 
