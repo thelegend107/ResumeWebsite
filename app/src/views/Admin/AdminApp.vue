@@ -3,7 +3,7 @@ import AdminHeader from '../../components/AdminHeader.vue';
 </script>
 <template>
     <AdminHeader></AdminHeader>
-    <main>
+    <main tabindex="-1">
         <router-view></router-view>
     </main>
 </template>

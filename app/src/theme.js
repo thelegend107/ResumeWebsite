@@ -15,7 +15,10 @@ export const theme = ref(root.dataset.theme)
 
 function applyTheme(name) {
   theme.value = name
+  root.toggleAttribute('data-switching-theme', true)
   root.dataset.theme = name
+  void document.body.offsetHeight
+  root.toggleAttribute('data-switching-theme', false)
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root)
     .getPropertyValue('--panel')
     .trim()

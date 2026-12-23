@@ -1,14 +1,30 @@
+@property --primary {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #ba85ff;
+}
+
 :root {
     color-scheme: dark;
 
     --ground: #131217;
     --panel: #1b1922;
     --line: #2e2b38;
-    --line-strong: #686278;
+    --line-strong: #726c83;
     --text: #edebf2;
     --muted: #aca6ba;
     --primary: #ba85ff;
     --love: #f0506e;
+
+    --type-display: 2.5rem;
+    --type-heading: 1.75rem;
+    --type-title: 1.25rem;
+    --type-lead: 1.125rem;
+    --type-meta: 0.9375rem;
+
+    --weight-medium: 550;
+    --weight-bold: 700;
+    --weight-display: 800;
 
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --font-family-default: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
@@ -27,10 +43,24 @@
     --love: #c81e44;
 }
 
+:root[data-loved] {
+    --primary: var(--love);
+    transition: --primary 320ms ease;
+}
+
+:root[data-switching-theme] *:not(.icon-swap > *) {
+    transition: none !important;
+}
+
+:root[data-switching-theme] {
+    transition: none;
+}
+
 /* Paper is always white, whichever theme is on screen */
 @media print {
     :root,
-    :root[data-theme] {
+    :root[data-theme],
+    :root[data-loved] {
         color-scheme: light;
 
         --ground: #ffffff;

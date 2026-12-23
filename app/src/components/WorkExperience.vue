@@ -118,11 +118,11 @@ defineProps({
 
 .employer {
   margin-top: 0.15rem;
-  color: var(--primary);
-  font-weight: 550;
+  color: var(--muted);
+  font-weight: var(--weight-medium);
 }
 
-@media screen and (min-width: 700px) {
+@media screen and (min-width: 43.75em) {
   .timeline {
     --rail: 11.5rem;
   }
@@ -151,6 +151,7 @@ defineProps({
   .timeline > li {
     position: relative;
     padding: 0 0 9pt;
+    break-inside: avoid;
 
     &::before,
     &::after {

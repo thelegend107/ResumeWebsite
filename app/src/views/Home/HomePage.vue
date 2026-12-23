@@ -1,37 +1,48 @@
 <script setup>
-import { inject, ref } from 'vue'
+import { computed, ref } from 'vue'
 import SideBar from '../../components/SideBar.vue'
 import Profile from '../../components/Profile.vue'
 import WorkExperience from '../../components/WorkExperience.vue'
 import Skills from '../../components/Skills.vue'
 import Education from '../../components/Education.vue'
 import Certificates from '../../components/Certificates.vue'
+import { loadResume, resume } from '../../resume'
 
-const resume = inject('resume')
 const content = ref(null)
+const isRetrying = ref(false)
 
 const newestFirst = (a, b) => new Date(b.startDate) - new Date(a.startDate) || b.id - a.id
 const latestIssued = (a, b) => new Date(b.issueDate) - new Date(a.issueDate) || a.id - b.id
 
-const sections = resume
-  ? [
-      { id: 'about', label: 'About', show: resume.user.description },
-      { id: 'experience', label: 'Experience', show: resume.workExperiences.length },
-      { id: 'skills', label: 'Skills', show: resume.skills.length },
-      { id: 'education', label: 'Education', show: resume.educations.length },
-      { id: 'certificates', label: 'Certificates', show: resume.certificates.length }
-    ].filter((x) => x.show)
-  : []
+const sections = computed(() => {
+  if (!resume.value) return []
 
-const has = (id) => sections.some((x) => x.id === id)
-const reload = () => window.location.reload()
+  const { user, workExperiences, skills, educations, certificates } = resume.value
+  return [
+    { id: 'about', label: 'About', show: user.description },
+    { id: 'experience', label: 'Experience', show: workExperiences.length },
+    { id: 'skills', label: 'Skills', show: skills.length },
+    { id: 'education', label: 'Education', show: educations.length },
+    { id: 'certificates', label: 'Certificates', show: certificates.length }
+  ].filter((x) => x.show)
+})
+
+const email = computed(() => resume.value?.links.find((x) => x.name === 'Email'))
+
+const has = (id) => sections.value.some((x) => x.id === id)
+
+async function retry() {
+  isRetrying.value = true
+  await loadResume()
+  isRetrying.value = false
+}
 </script>
 
 <template>
   <div v-if="resume" class="layout">
     <a class="skip" href="#content" @click.prevent="content.focus()">Skip to resume</a>
     <SideBar :user="resume.user" :links="resume.links" :sections="sections" />
-    <main ref="content" tabindex="-1">
+    <main id="content" ref="content" tabindex="-1">
       <Profile v-if="has('about')" id="about" :user="resume.user" />
       <WorkExperience
         v-if="has('experience')"
@@ -49,12 +60,19 @@ const reload = () => window.location.reload()
         id="certificates"
         :certificates="[...resume.certificates].sort(latestIssued)"
       />
+      <p v-if="email" class="closing">
+        Get in touch: <a :href="email.url">{{ resume.user.email }}</a>
+      </p>
     </main>
   </div>
-  <main v-else class="centered">
+  <main v-else class="centered" tabindex="-1">
     <h1>The resume didn't load</h1>
-    <p>The server didn't respond. Try again in a minute.</p>
-    <button class="btn" @click="reload">Try again</button>
+    <p role="status">
+      {{ isRetrying ? 'Asking the server again.' : "The server didn't answer. It may still be waking up." }}
+    </p>
+    <button class="btn" :disabled="isRetrying" @click="retry">
+      {{ isRetrying ? 'Loading' : 'Try again' }}
+    </button>
   </main>
 </template>
 
@@ -79,11 +97,11 @@ const reload = () => window.location.reload()
   }
 }
 
-main:focus {
-  outline: none;
+.closing {
+  display: none;
 }
 
-@media screen and (max-width: 999px) {
+@media screen and (max-width: 62.4375em) {
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -92,9 +110,23 @@ main:focus {
       order: 2;
     }
   }
+
+  .closing {
+    display: block;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+
+    a {
+      display: inline-block;
+      padding-block: 0.6rem;
+      font-weight: var(--weight-medium);
+    }
+  }
 }
 
 .layout {
+  animation: arrive 200ms var(--ease-out);
+
   main {
     display: grid;
     gap: 4.5rem;
@@ -103,10 +135,11 @@ main:focus {
   }
 }
 
-@media screen and (min-width: 1000px) {
+@media screen and (min-width: 62.5em) {
   .layout {
+    --gutter: max(0px, (100vw - 90rem) / 2);
     display: grid;
-    grid-template-columns: 21rem minmax(0, 1fr);
+    grid-template-columns: calc(21rem + var(--gutter)) minmax(0, 1fr);
 
     main {
       padding: 4rem clamp(2.5rem, 6vw, 6rem) 6rem;
@@ -114,7 +147,17 @@ main:focus {
   }
 }
 
+@keyframes arrive {
+  from {
+    opacity: 0.4;
+  }
+}
+
 @media print {
+  .layout {
+    animation: none;
+  }
+
   .layout main {
     display: block;
     max-width: none;

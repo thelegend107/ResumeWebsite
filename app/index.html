@@ -8,6 +8,12 @@
     <meta name="theme-color" content="#1b1922">
     <link rel="icon" href="/favicon.ico">
     <title>Moe Ayoub - Online Resume</title>
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Moe Ayoub - Online Resume">
+    <meta property="og:description" content="Moe Ayoub's detailed professional online resume. Including skills and work experiences.">
+    <meta property="og:url" content="https://resume.thelegend107.com">
+    <link rel="preconnect" href="https://gravatar.com">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2">
     <script>
       // Set the theme before first paint so the page never flashes the wrong one
       (function () {
@@ -17,17 +23,35 @@
         var theme = saved === 'light' || saved === 'dark' ? saved : system
         document.documentElement.dataset.theme = theme
         if (theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#f4f1f9'
+        if (location.pathname !== '/') {
+          document.documentElement.dataset.page = 'other'
+          return
+        }
+
+        var preload = document.createElement('link')
+        preload.rel = 'preload'
+        preload.as = 'fetch'
+        preload.crossOrigin = 'anonymous'
+        preload.href = '/api/userResume/mma.ayoub@outlook.com'
+        document.head.appendChild(preload)
       })()
     </script>
+    <noscript><style>.skeleton { display: none !important }</style></noscript>
   </head>
   <body>
     <div id="app">
       <!-- Shown until the API answers; mirrors the page layout -->
       <div class="skeleton" role="status" aria-label="Loading resume">
         <div class="skeleton-side"><i class="photo"></i><i class="name"></i><i class="short"></i></div>
-        <div class="skeleton-main"><i class="heading"></i><i></i><i></i><i></i><i class="short"></i><i class="heading"></i><i></i><i></i><i class="short"></i></div>
+        <div class="skeleton-main"><p class="slow">Still loading. The server may be waking up.</p><i class="heading"></i><i></i><i></i><i></i><i class="short"></i><i class="heading"></i><i></i><i></i><i class="short"></i></div>
       </div>
     </div>
+    <noscript>
+      <main class="centered">
+        <h1>Moe Ayoub</h1>
+        <p>This resume needs JavaScript to load. Turn it on and refresh the page.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

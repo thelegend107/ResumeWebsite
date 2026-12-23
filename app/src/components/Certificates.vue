@@ -49,14 +49,26 @@ ul {
 
 a,
 .name {
-  font-weight: 550;
+  font-weight: var(--weight-medium);
+}
+
+@media (pointer: coarse) {
+  ul {
+    row-gap: 0.25rem;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.75rem 0.5rem;
+  }
 }
 
 .meta {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1rem;
-  font-size: 0.9375rem;
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
 }
 
 .id {
