@@ -1,44 +1,90 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup>
-import { displayDate } from '../utils'
+import { displayDate, uniqueArray } from '../utils'
 
-defineProps({
+const props = defineProps({
   certificates: Array
 })
+
+const groups = uniqueArray(props.certificates.map((x) => x.issuedBy)).map((issuer) => ({
+  issuer,
+  certificates: props.certificates.filter((x) => x.issuedBy === issuer)
+}))
 </script>
 
 <template>
   <section>
     <h2>Certificates</h2>
-    <ul class="rows">
-      <li v-for="cert in certificates" :key="cert.id">
-        <p class="dates">{{ cert.issueDate ? displayDate(cert.issueDate) : '' }}</p>
-        <div>
-          <h3>
-            <a v-if="cert.url" :href="cert.url" target="_blank" rel="noopener noreferrer">{{
-              cert.name
-            }}</a>
-            <template v-else>{{ cert.name }}</template>
-          </h3>
-          <p class="meta">{{ cert.issuedBy }}</p>
-          <p v-if="cert.certificateId" class="meta id">ID {{ cert.certificateId }}</p>
-        </div>
-      </li>
-    </ul>
+    <div v-for="group in groups" :key="group.issuer" class="group">
+      <h3>{{ group.issuer }}</h3>
+      <ul>
+        <li v-for="cert in group.certificates" :key="cert.id">
+          <a v-if="cert.url" :href="cert.url" target="_blank" rel="noopener noreferrer">{{
+            cert.name
+          }}</a>
+          <span v-else class="name">{{ cert.name }}</span>
+          <p class="meta">
+            <span v-if="cert.issueDate">{{ displayDate(cert.issueDate) }}</span>
+            <span v-if="cert.certificateId" class="id">ID {{ cert.certificateId }}</span>
+          </p>
+        </li>
+      </ul>
+    </div>
   </section>
 </template>
 
 <style lang="scss" scoped>
+.group + .group {
+  margin-top: 2.25rem;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 1.25rem 2.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+a,
+.name {
+  font-weight: 550;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  font-size: 0.9375rem;
+}
+
 .id {
   overflow-wrap: anywhere;
 }
 
-/* One line per certificate on paper */
 @media print {
-  h3,
+  .group + .group {
+    margin-top: 6pt;
+  }
+
+  ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 3pt 16pt;
+    margin-top: 2pt;
+  }
+
+  li {
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
   .meta {
-    display: inline;
-    margin-right: 6pt;
+    font-size: 9pt;
   }
 }
 </style>

@@ -16,6 +16,9 @@ export const theme = ref(root.dataset.theme)
 function applyTheme(name) {
   theme.value = name
   root.dataset.theme = name
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root)
+    .getPropertyValue('--panel')
+    .trim()
 }
 
 export function toggleTheme() {
