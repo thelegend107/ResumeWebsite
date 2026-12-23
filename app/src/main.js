@@ -1,3 +1,4 @@
+import '@fontsource-variable/schibsted-grotesk'
 import './assets/main.scss'
 
 import { createApp } from 'vue'
@@ -16,6 +17,14 @@ const app = createApp(App);
 
 const router = createRouter({
     history: createWebHistory(),
+    scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) return savedPosition;
+
+        const section = to.hash && document.getElementById(to.hash.slice(1));
+        if (section) return { el: section, top: parseFloat(getComputedStyle(section).scrollMarginTop) || 0 };
+
+        return { top: 0 };
+    },
     routes: [
         {
             path: "/", name: "HomeApp", component: HomeApp, children: [
@@ -34,6 +43,8 @@ const router = createRouter({
     ]
 });
 
+let resume = null;
+
 await axios.get("api/userResume/mma.ayoub@outlook.com")
     .then(response => {
         response.data.links.push({
@@ -43,11 +54,12 @@ await axios.get("api/userResume/mma.ayoub@outlook.com")
             url: "mailto:" + response.data.user.email
         });
 
-        app.provide('resume', response.data);
-        console.log(response.data);
+        resume = response.data;
     })
     .catch(err => {
         console.error(err);
     })
 
+// null when the API is unavailable; HomePage shows a message for that
+app.provide('resume', resume);
 app.use(router).mount('#app');

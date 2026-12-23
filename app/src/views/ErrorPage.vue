@@ -25,14 +25,14 @@ switch (router.currentRoute.value.name) {
 </script>
 
 <template>
-    <div class="ErrorPage">
-        <h1 class="h1-custom">{{ h1Text }}</h1>
+    <main class="centered">
+        <h1>{{ h1Text }}</h1>
         <div>
-            <h3 v-for="(t, index) in h3Texts" :key="index">{{ t }}</h3>
+            <p v-for="(t, index) in h3Texts" :key="index">{{ t }}</p>
         </div>
-        <button @click="router.push({ name: 'Home' })">
+        <button class="btn" @click="router.push({ name: 'Home' })">
             <svg-icon type="mdi" :path="getIconPath('home')" :size="iconSize"></svg-icon>
-            <pre><h3> Home</h3></pre>
+            Home
         </button>
-    </div>
+    </main>
 </template>

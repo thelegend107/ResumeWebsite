@@ -1,69 +1,124 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup>
 import SvgIcon from '@jamescoyle/vue-icon'
-import { getIconPath, showIconName, uniqueArray, headerIconSize, iconSize } from '../utils';
+import { getIconPath, uniqueArray, iconSize } from '../utils'
 import IconNextJs from './Icons/IconNextJs.vue'
 import IconNuxtJs from './Icons/IconNuxtJs.vue'
 
 const props = defineProps({
-    skills: Array
+  skills: Array
 })
 
-const skillTypes = uniqueArray(props.skills.map(x => x.type));
-
+const groups = uniqueArray(props.skills.map((x) => x.type)).map((type) => ({
+  type,
+  names: props.skills.filter((x) => x.type === type).map((x) => x.name)
+}))
 </script>
 
 <template>
-    <div class="c-container">
-        <div class="c-header">
-            <svg-icon type="mdi" :path="getIconPath('tools')" :size="headerIconSize" />
-            <h3>
-                Skills
-            </h3>
-        </div>
-        <ul class="c-body">
-            <li v-for="skillType in skillTypes" :key="skillType">
-                <p>{{ skillType }}: </p>
-                <div class="skillTypes">
-                    <p class="skill" v-for="skill in skills.filter(x => x.type == skillType).map(x => x.name)" :key="skill">
-                        <IconNextJs v-if="skill.toLowerCase() == 'next.js'" />
-                        <IconNuxtJs v-else-if="skill.toLowerCase() == 'nuxt.js'" />
-                        <svg-icon v-else type="mdi" :path="getIconPath(skill)" :size="iconSize" />{{ showIconName(skill) }}
-                    </p>
-                </div>
+  <section>
+    <h2>Skills</h2>
+    <dl>
+      <div v-for="group in groups" :key="group.type" class="group">
+        <dt>{{ group.type }}</dt>
+        <dd>
+          <ul>
+            <li v-for="name in group.names" :key="name">
+              <IconNextJs v-if="name.toLowerCase() === 'next.js'" />
+              <IconNuxtJs v-else-if="name.toLowerCase() === 'nuxt.js'" />
+              <svg-icon v-else type="mdi" :path="getIconPath(name)" :size="iconSize" />
+              <span>{{ name }}</span>
             </li>
-        </ul>
-    </div>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+  </section>
 </template>
 
 <style lang="scss" scoped>
-ul {
-    list-style: none;
-    padding: 0;
+.group {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+
+  &:last-child {
+    border-bottom: 1px solid var(--line);
+  }
 }
 
-.skillTypes {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    padding: 0 0 1rem 0;
-    column-gap: 5px;
-    row-gap: 5px;
-    pointer-events: none;
+dt {
+  color: var(--muted);
+}
 
-    .skill {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 600;
+dd {
+  margin: 0.6rem 0 0;
+}
 
-        background-color: var(--primary);
-        background-image: linear-gradient(45deg, var(--primary), var(--primaryV));
-        box-shadow: var(--box-shadow-1);
-        color: black;
-        padding: 3px 10px 3px 5px;
-        border-radius: 50px;
-        column-gap: 10px;
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 550;
+}
+
+svg {
+  flex: none;
+  color: var(--muted);
+}
+
+@media screen and (min-width: 700px) {
+  .group {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    column-gap: 3.75rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+@media print {
+  section {
+    break-inside: avoid;
+  }
+
+  .group,
+  .group:last-child {
+    display: grid;
+    grid-template-columns: 95pt minmax(0, 1fr);
+    padding: 1.5pt 0;
+    border: 0;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  ul {
+    display: block;
+  }
+
+  li {
+    display: inline;
+    font-weight: 400;
+
+    &:not(:last-child)::after {
+      content: ', ';
     }
+  }
+
+  svg {
+    display: none;
+  }
 }
 </style>

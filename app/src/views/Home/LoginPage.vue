@@ -1,45 +1,29 @@
 <script setup>
 import SvgIcon from '@jamescoyle/vue-icon'
-import { mdiGithub, mdiMicrosoft} from '@mdi/js'
+import { getIconPath, iconSize } from '../../utils'
 
-function socialLogin(social){
-    let url = "/.auth/login/" + social;
-    return window.location.href = url;
+function socialLogin(social) {
+  window.location.href = '/.auth/login/' + social
 }
 </script>
 
 <template>
-    <div class="loginBox">
-        <div class="login-container">
-            <h1 class="h1-custom">Login.</h1>
-            <button @click="socialLogin('aad')"><svg-icon type="mdi" :path="mdiMicrosoft" /><pre> Microsoft</pre></button>
-            <button @click="socialLogin('github')"><svg-icon type="mdi" :path="mdiGithub" /><pre> GitHub</pre></button>
-        </div>
-    </div>
+  <main class="centered">
+    <h1>Log in</h1>
+    <button class="btn" @click="socialLogin('aad')">
+      <svg-icon type="mdi" :path="getIconPath('microsoft')" :size="iconSize" />
+      Continue with Microsoft
+    </button>
+    <button class="btn" @click="socialLogin('github')">
+      <svg-icon type="mdi" :path="getIconPath('github')" :size="iconSize" />
+      Continue with GitHub
+    </button>
+    <router-link to="/">Back to resume</router-link>
+  </main>
 </template>
 
 <style lang="scss" scoped>
-.login-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    box-shadow: var(--box-shadow-1);
-    background-color: var(--vt-c-black);
-    gap: 20px;
-    border-radius: 25px;
-    width: 550px;
-    padding: 2rem;
-    button {
-        width: 100%;
-    }
-}
-
-.loginBox {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    height: 80vh;
+.btn {
+  width: min(20rem, 100%);
 }
 </style>

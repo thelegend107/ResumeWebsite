@@ -1,65 +1,44 @@
-/* color palette from <https://github.com/vuejs/theme> */
 :root {
-    --font-inter: "__inter_20b187","__inter_Fallback_20b187";
-    --vt-c-white: #ffffff;
-    --vt-c-white-soft: #f8f8f8;
-    --vt-c-white-mute: #f2f2f2;
+    color-scheme: dark;
 
-    --vt-c-black: #181818;
-    --vt-c-black-soft: #222222;
-    --vt-c-black-mute: #282828;
+    --ground: #131217;
+    --panel: #1b1922;
+    --line: #2e2b38;
+    --line-strong: #686278;
+    --text: #edebf2;
+    --muted: #aca6ba;
+    --primary: #ba85ff;
+    --love: #f0506e;
 
-    --vt-c-indigo: #2c3e50;
-
-    --vt-c-divider-light-1: rgba(60, 60, 60, 0.29);
-    --vt-c-divider-light-2: rgba(60, 60, 60, 0.12);
-    --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
-    --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
-
-    --vt-c-text-light-1: var(--vt-c-indigo);
-    --vt-c-text-light-2: rgba(60, 60, 60, 0.66);
-    --vt-c-text-dark-1: var(--vt-c-white);
-    --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
-
-    --font-family-default: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    --primary: #a335fd;
-    --primaryV: #3700B3;
-    --secondary: #71c4b6;
-    --secondaryV: #018786;
-
-    --error: #b00020;
-    --box-shadow-1: 0 10px 20px rgba(0, 0, 0, 0.24), 0 6px 6px rgba(0, 0, 0, 0.45);
-    --box-shadow-2: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
-
-    --box-shadow-footer: 0px -10px 20px rgba(0, 0, 0, 0.188), 0px -6px 6px rgba(0, 0, 0, 0.23);
+    --font-family-default: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
 }
 
-/* semantic color variables for this project */
-:root {
-    --color-background: var(--vt-c-white);
-    --color-background-soft: var(--vt-c-white-soft);
-    --color-background-mute: var(--vt-c-white-mute);
+:root[data-theme='light'] {
+    color-scheme: light;
 
-    --color-border: var(--vt-c-divider-light-2);
-    --color-border-hover: var(--vt-c-divider-light-1);
-
-    --color-heading: var(--vt-c-text-light-1);
-    --color-text: var(--vt-c-text-light-1);
-
-    --section-gap: 160px;
+    --ground: #ffffff;
+    --panel: #f4f1f9;
+    --line: #dfd9e8;
+    --line-strong: #8d859c;
+    --text: #1c1924;
+    --muted: #5e576c;
+    --primary: #7a22cc;
+    --love: #c81e44;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-background: var(--vt-c-black);
-        --color-background-soft: var(--vt-c-black-soft);
-        --color-background-mute: var(--vt-c-black-mute);
+/* Paper is always white, whichever theme is on screen */
+@media print {
+    :root,
+    :root[data-theme] {
+        color-scheme: light;
 
-        --color-border: var(--vt-c-divider-dark-2);
-        --color-border-hover: var(--vt-c-divider-dark-1);
-
-        --color-heading: var(--vt-c-text-dark-1);
-        --color-text: var(--vt-c-text-dark-2);
+        --ground: #ffffff;
+        --panel: #ffffff;
+        --line: #cccccc;
+        --line-strong: #888888;
+        --text: #111111;
+        --muted: #444444;
+        --primary: #6416ad;
     }
 }
 
@@ -67,21 +46,25 @@
 *::before,
 *::after {
     box-sizing: border-box;
-    margin: 0;
-    font-weight: normal;
 }
 
 body {
     min-height: 100vh;
-    color: var(--color-text);
-    background: var(--color-background);
-    transition:
-        color 0.5s,
-        background-color 0.5s;
-    line-height: 1.6;
+    margin: 0;
+    color: var(--text);
+    background: var(--ground);
+    line-height: 1.55;
     font-family: var(--font-family-default);
-    font-size: 15px;
+    font-size: 1rem;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+dl {
+    margin: 0;
 }
