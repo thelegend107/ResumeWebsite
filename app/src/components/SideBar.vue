@@ -242,7 +242,9 @@ const print = () => window.print()
 
   p {
     margin-top: 0.6rem;
-    color: var(--muted);
+    font-size: var(--type-lead);
+    font-weight: var(--weight-medium);
+    line-height: 1.35;
   }
 }
 
@@ -277,9 +279,15 @@ nav a {
 
   .identity {
     display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
     gap: 1.25rem;
     padding: 2rem 1.25rem 1.25rem;
     background: var(--panel);
+
+    > :last-child {
+      grid-column: 1 / -1;
+    }
   }
 
   .photo img,
@@ -309,11 +317,17 @@ nav a {
     a {
       flex: none;
       min-width: 44px;
-      padding: 0.8rem 0;
+      margin-inline: -0.4rem;
+      padding: 0.8rem 0.4rem;
       text-align: center;
 
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+
       &.active {
-        box-shadow: inset 0 -2px 0 var(--primary);
+        background: linear-gradient(var(--primary) 0 0) center bottom / calc(100% - 0.8rem) 2px
+          no-repeat;
 
         @media (forced-colors: active) {
           text-decoration: underline;
@@ -380,6 +394,7 @@ nav a {
   }
 
   .identity {
+    display: block;
     padding-bottom: 10pt;
     border-bottom: 1.5pt solid var(--primary);
   }
@@ -390,7 +405,9 @@ nav a {
 
   .name p {
     margin: 2pt 0 6pt;
+    color: var(--muted);
     font-size: 11.5pt;
+    font-weight: 400;
   }
 }
 </style>
