@@ -6,7 +6,7 @@ import WorkExperience from '../../components/WorkExperience.vue'
 import Skills from '../../components/Skills.vue'
 import Education from '../../components/Education.vue'
 import Certificates from '../../components/Certificates.vue'
-import { loadResume, resume } from '../../resume'
+import { loadResume, OWNER_EMAIL, resume } from '../../resume'
 
 const content = ref(null)
 const isRetrying = ref(false)
@@ -32,6 +32,8 @@ const email = computed(() => resume.value?.links.find((x) => x.name === 'Email')
 const has = (id) => sections.value.some((x) => x.id === id)
 
 async function retry() {
+  if (isRetrying.value) return
+
   isRetrying.value = true
   await loadResume()
   isRetrying.value = false
@@ -74,9 +76,12 @@ async function retry() {
           : "The server didn't answer. It may still be waking up."
       }}
     </p>
-    <button class="btn" :disabled="isRetrying" @click="retry">
+    <button class="btn" :aria-disabled="isRetrying" @click="retry">
       {{ isRetrying ? 'Loading' : 'Try again' }}
     </button>
+    <p>
+      Or email me at <a :href="'mailto:' + OWNER_EMAIL">{{ OWNER_EMAIL }}</a>
+    </p>
   </main>
 </template>
 

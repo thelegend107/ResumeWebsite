@@ -1,6 +1,8 @@
 import { shallowRef } from 'vue'
 
-const RESUME_URL = '/api/userResume/mma.ayoub@outlook.com'
+export const OWNER_EMAIL = 'mma.ayoub@outlook.com'
+
+const RESUME_URL = '/api/userResume/' + OWNER_EMAIL
 const REQUEST_TIMEOUT_MS = 30000
 
 export const resume = shallowRef(null)
