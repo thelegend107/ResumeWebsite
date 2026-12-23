@@ -166,7 +166,7 @@ section {
 
 @media print {
   @page {
-    margin: 14mm 15mm;
+    margin: 12mm 15mm;
   }
 
   body {
@@ -176,10 +176,10 @@ section {
   }
 
   section {
-    margin-top: 12pt;
+    margin-top: 10pt;
 
     > h2 {
-      margin-bottom: 5pt;
+      margin-bottom: 4pt;
       font-size: 13pt;
       break-after: avoid;
     }
@@ -219,5 +219,27 @@ section {
 
   .rows .dates {
     float: right;
+  }
+
+  .rows h3,
+  .rows .meta {
+    display: inline;
+  }
+
+  .rows .meta::before {
+    content: ' · ';
+  }
+
+  .rows .points {
+    display: block;
+    padding: 0;
+
+    li {
+      display: inline;
+
+      &:not(:last-child)::after {
+        content: ', ';
+      }
+    }
   }
 }
