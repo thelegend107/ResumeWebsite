@@ -16,6 +16,8 @@
 > The Azure Function is mainly retrieving the resume data from a SQL server database hosted on Azure. This database was provided by Azure for 12 months. Will be looking for an alternative soon. So more to come.
 
 
+>The API runs on .NET 10 (`dotnet-isolated:10.0` in `app/staticwebapp.config.json`).
+
 >API Documentation:
 >https://documenter.getpostman.com/view/30870425/2s9YXnyyB3?fbclid=IwAR3ZtauhODr2Kc0z3isrIqO4t4jGtsxIBIY_T94G6Y0CjkxS_x4AF2CizH
 
