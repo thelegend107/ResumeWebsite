@@ -3,7 +3,7 @@
 import { displayDate, uniqueArray } from '../utils'
 
 const props = defineProps({
-  certificates: Array
+  certificates: { type: Array, required: true }
 })
 
 const groups = uniqueArray(props.certificates.map((x) => x.issuedBy)).map((issuer) => ({

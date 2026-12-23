@@ -3,7 +3,7 @@
 import { displayAddress, displayDateRange } from '../utils'
 
 defineProps({
-  educations: Array
+  educations: { type: Array, required: true }
 })
 </script>
 

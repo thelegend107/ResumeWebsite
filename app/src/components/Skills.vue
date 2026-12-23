@@ -6,7 +6,7 @@ import { uniqueArray } from '../utils'
 import IconNextJs from './Icons/IconNextJs.vue'
 
 const props = defineProps({
-  skills: Array
+  skills: { type: Array, required: true }
 })
 
 const groups = uniqueArray(props.skills.map((x) => x.type)).map((type) => ({

@@ -5,12 +5,12 @@ import SocialStack from './SocialStack.vue'
 import IconSwap from './IconSwap.vue'
 import { controlIconSize, icons } from '../icons'
 import { theme, toggleTheme } from '../theme'
-import { getGravatarProfilePic, getUserInfo } from '../utils'
+import { getGravatarUrl, getUserInfo } from '../utils'
 
 const props = defineProps({
-  user: Object,
-  links: Array,
-  sections: Array
+  user: { type: Object, required: true },
+  links: { type: Array, required: true },
+  sections: { type: Array, required: true }
 })
 
 const fullName = props.user.firstName + ' ' + props.user.lastName
@@ -24,7 +24,12 @@ getUserInfo()
   .then((response) => (userLogin.value = response))
   .catch(() => {})
 
+const photoUrl = ref(null)
 const isPhotoMissing = ref(false)
+getGravatarUrl(props.user.email, 400)
+  .then((url) => (photoUrl.value = url))
+  .catch(() => (isPhotoMissing.value = true))
+
 const initials = [props.user.firstName, props.user.lastName].map((x) => x?.[0]).join('')
 
 const active = ref(props.sections[0]?.id)
@@ -87,8 +92,8 @@ const print = () => window.print()
       <div class="photo">
         <span v-if="isPhotoMissing" class="initials" aria-hidden="true">{{ initials }}</span>
         <img
-          v-else
-          :src="getGravatarProfilePic(user.email, 400)"
+          v-else-if="photoUrl"
+          :src="photoUrl"
           :alt="`Portrait of ${fullName}`"
           width="144"
           height="144"

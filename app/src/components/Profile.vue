@@ -1,7 +1,7 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup>
 const props = defineProps({
-  user: Object
+  user: { type: Object, required: true }
 })
 
 // The database stores line breaks as <br>: a double one starts a new paragraph

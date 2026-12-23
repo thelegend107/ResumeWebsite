@@ -1,5 +1,5 @@
-@import './base.scss';
-@import './skeleton.scss';
+@use './base.scss';
+@use './skeleton.scss';
 
 a {
     color: var(--primary);

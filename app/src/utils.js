@@ -1,5 +1,3 @@
-import MD5 from 'crypto-js/md5'
-
 export const monthNames = [
     'Jan',
     'Feb',
@@ -75,13 +73,12 @@ export async function getUserInfo() {
     return clientPrincipal
 }
 
-// Get Profile Pic based on Gravatar
-export function getGravatarProfilePic(email, size = 250) {
-    let baseUrl = 'https://gravatar.com/avatar/'
-    let emailHash = MD5(email)
+export async function getGravatarUrl(email, size) {
+  const bytes = new TextEncoder().encode(email.trim().toLowerCase())
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  const hash = Array.from(new Uint8Array(digest), (x) => x.toString(16).padStart(2, '0')).join('')
 
-    let url = baseUrl + emailHash + '?size=' + size
-    return url
+  return `https://gravatar.com/avatar/${hash}?size=${size}`
 }
 
 export const uniqueArray = (items) => [...new Set(items)]

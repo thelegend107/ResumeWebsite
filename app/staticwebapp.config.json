@@ -7,6 +7,10 @@
     {
       "route": "/home",
       "redirect": "/"
+    },
+    {
+      "route": "/assets/*",
+      "headers": { "cache-control": "public, max-age=31536000, immutable" }
     }
   ],
   "responseOverrides": {
@@ -21,6 +25,6 @@
   },
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["*.{css, svg, js, ts, png, jpeg, jpg, ico}"]
+    "exclude": ["/assets/*", "*.{css,svg,js,ts,png,jpeg,jpg,ico}"]
   }
 }
