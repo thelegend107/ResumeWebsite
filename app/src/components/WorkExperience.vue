@@ -150,7 +150,7 @@ defineProps({
 @media print {
   .timeline > li {
     position: relative;
-    padding: 0 0 9pt;
+    padding: 0 0 7pt;
     break-inside: avoid;
 
     &::before,
@@ -161,6 +161,15 @@ defineProps({
 
   .dates {
     float: right;
+  }
+
+  h3,
+  .employer {
+    display: inline;
+  }
+
+  .employer::before {
+    content: ' · ';
   }
 }
 </style>
