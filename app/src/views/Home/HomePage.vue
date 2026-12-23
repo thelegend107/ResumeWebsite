@@ -1,5 +1,5 @@
 <script setup>
-import { inject } from 'vue'
+import { inject, ref } from 'vue'
 import SideBar from '../../components/SideBar.vue'
 import Profile from '../../components/Profile.vue'
 import WorkExperience from '../../components/WorkExperience.vue'
@@ -8,6 +8,7 @@ import Education from '../../components/Education.vue'
 import Certificates from '../../components/Certificates.vue'
 
 const resume = inject('resume')
+const content = ref(null)
 
 const newestFirst = (a, b) => new Date(b.startDate) - new Date(a.startDate) || b.id - a.id
 const latestIssued = (a, b) => new Date(b.issueDate) - new Date(a.issueDate) || a.id - b.id
@@ -28,8 +29,9 @@ const reload = () => window.location.reload()
 
 <template>
   <div v-if="resume" class="layout">
+    <a class="skip" href="#content" @click.prevent="content.focus()">Skip to resume</a>
     <SideBar :user="resume.user" :links="resume.links" :sections="sections" />
-    <main>
+    <main ref="content" tabindex="-1">
       <Profile v-if="has('about')" id="about" :user="resume.user" />
       <WorkExperience
         v-if="has('experience')"
@@ -57,6 +59,30 @@ const reload = () => window.location.reload()
 </template>
 
 <style lang="scss" scoped>
+.skip {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--ground);
+
+  &:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
+main:focus {
+  outline: none;
+}
+
 @media screen and (max-width: 999px) {
   .layout {
     display: grid;

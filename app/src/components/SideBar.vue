@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import SvgIcon from '@jamescoyle/vue-icon'
 import SocialStack from './SocialStack.vue'
 import { theme, toggleTheme } from '../theme'
@@ -32,6 +32,14 @@ function updateActive() {
   active.value = (current.at(-1) ?? props.sections[0])?.id
 }
 
+// On phones the section bar scrolls sideways: keep the active link in view
+const nav = ref(null)
+watch(active, async () => {
+  await nextTick()
+  const link = nav.value?.querySelector('.active')
+  if (link) nav.value.scrollTo({ left: link.offsetLeft - 20, behavior: 'smooth' })
+})
+
 onMounted(() => {
   updateActive()
   window.addEventListener('scroll', updateActive, { passive: true })
@@ -49,7 +57,12 @@ const print = () => window.print()
   <header class="sidebar">
     <div class="identity">
       <div class="photo">
-        <img :src="getGravatarProfilePic(user.email, 400)" alt="" width="144" height="144" />
+        <img
+          :src="getGravatarProfilePic(user.email, 400)"
+          :alt="`Portrait of ${fullName}`"
+          width="144"
+          height="144"
+        />
         <button
           class="heart"
           :class="{ loved }"
@@ -67,7 +80,7 @@ const print = () => window.print()
       <SocialStack :links="links" />
     </div>
 
-    <nav aria-label="Sections">
+    <nav ref="nav" aria-label="Sections">
       <router-link
         v-for="section in sections"
         :key="section.id"
@@ -138,6 +151,14 @@ const print = () => window.print()
   color: var(--muted);
   cursor: pointer;
 
+  svg {
+    transition: transform 140ms var(--ease-out);
+  }
+
+  &:active svg {
+    transform: scale(0.85);
+  }
+
   &.loved {
     color: var(--love);
   }
@@ -154,7 +175,6 @@ const print = () => window.print()
 
   p {
     margin-top: 0.6rem;
-    font-size: 1.0625rem;
     color: var(--muted);
   }
 }
@@ -169,6 +189,7 @@ nav a {
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  transition: color 140ms ease;
 
   &:hover,
   &.active {
@@ -245,21 +266,10 @@ nav a {
     display: grid;
 
     a {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
       padding: 0.45rem 0;
 
-      &::before {
-        content: '';
-        width: 0.5rem;
-        height: 0.5rem;
-        border-radius: 50%;
-        background: var(--line-strong);
-      }
-
-      &.active::before {
-        background: var(--primary);
+      &.active {
+        font-weight: 700;
       }
     }
   }

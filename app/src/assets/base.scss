@@ -10,6 +10,7 @@
     --primary: #ba85ff;
     --love: #f0506e;
 
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --font-family-default: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
 }
 
@@ -46,6 +47,10 @@
 *::before,
 *::after {
     box-sizing: border-box;
+}
+
+html {
+    scrollbar-color: var(--line-strong) var(--ground);
 }
 
 body {

@@ -5,6 +5,7 @@
     <meta name="description" content="Moe Ayoub's detailed professional online resume. Including skills and work experiences.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#1b1922">
     <link rel="icon" href="/favicon.ico">
     <title>Moe Ayoub - Online Resume</title>
     <script>
@@ -13,14 +14,18 @@
         var saved = null
         try { saved = localStorage.getItem('theme') } catch (e) { /* storage blocked */ }
         var system = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : system
+        var theme = saved === 'light' || saved === 'dark' ? saved : system
+        document.documentElement.dataset.theme = theme
+        if (theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#f4f1f9'
       })()
     </script>
   </head>
   <body>
     <div id="app">
-      <div class="loading">
-        <div class="spinner-dual-ring"><div class="spinner-dual-ring-internal-ring"><div></div><div><div></div></div></div></div>
+      <!-- Shown until the API answers; mirrors the page layout -->
+      <div class="skeleton" role="status" aria-label="Loading resume">
+        <div class="skeleton-side"><i class="photo"></i><i class="name"></i><i class="short"></i></div>
+        <div class="skeleton-main"><i class="heading"></i><i></i><i></i><i></i><i class="short"></i><i class="heading"></i><i></i><i></i><i class="short"></i></div>
       </div>
     </div>
     <script type="module" src="/src/main.js"></script>
