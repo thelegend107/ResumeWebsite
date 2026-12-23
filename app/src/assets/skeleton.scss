@@ -31,8 +31,8 @@
   }
 
   &.photo {
-    width: 104px;
-    height: 104px;
+    width: var(--photo);
+    height: var(--photo);
     margin-bottom: 1.5rem;
     border-radius: 50%;
   }
@@ -62,7 +62,7 @@
 
 .skeleton-main {
   position: relative;
-  max-width: 62rem;
+  max-width: var(--content-width);
   padding: 2.5rem 1.25rem;
 }
 
@@ -85,7 +85,7 @@
     align-content: start;
     align-items: center;
     column-gap: 1.25rem;
-    min-height: 24rem;
+    min-height: 23.5rem;
   }
 
   .skeleton i.photo {
@@ -99,11 +99,16 @@
   }
 }
 
+@media (min-width: 43.75em) and (max-width: 62.4375em) {
+  .skeleton-side {
+    min-height: 16.75rem;
+  }
+}
+
 @media (min-width: 62.5em) {
   .skeleton {
-    --gutter: max(0px, (100vw - 90rem) / 2);
     display: grid;
-    grid-template-columns: calc(21rem + var(--gutter)) minmax(0, 1fr);
+    grid-template-columns: calc(var(--sidebar-width) + var(--gutter)) minmax(0, 1fr);
     min-height: 100vh;
   }
 
@@ -113,11 +118,6 @@
 
   .skeleton-main {
     padding: 4rem clamp(2.5rem, 6vw, 6rem);
-  }
-
-  .skeleton i.photo {
-    width: 144px;
-    height: 144px;
   }
 }
 

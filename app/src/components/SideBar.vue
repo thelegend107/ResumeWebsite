@@ -203,8 +203,8 @@ const print = () => window.print()
   .initials {
     display: grid;
     place-items: center;
-    width: 144px;
-    height: 144px;
+    width: var(--photo);
+    height: var(--photo);
     border-radius: 50%;
     background: var(--line);
     object-fit: cover;
@@ -234,6 +234,7 @@ const print = () => window.print()
   --swap-scale: 0.6;
 
   > span {
+    translate: 0 1px;
     transition: transform 140ms var(--ease-out);
   }
 
@@ -262,7 +263,7 @@ const print = () => window.print()
   }
 
   p {
-    margin-top: 0.6rem;
+    margin-top: 0.5rem;
     font-size: var(--type-lead);
     font-weight: var(--weight-medium);
     line-height: 1.35;
@@ -327,14 +328,8 @@ nav a {
     }
   }
 
-  .photo img,
-  .photo .initials {
-    width: 104px;
-    height: 104px;
-  }
-
   .actions {
-    padding: 0 1.25rem 1.5rem;
+    padding: 0 1.25rem 1.25rem;
   }
 
   nav {
@@ -353,8 +348,8 @@ nav a {
     a {
       flex: none;
       min-width: 44px;
-      margin-inline: -0.4rem;
-      padding: 0.8rem 0.4rem;
+      margin-inline: -0.5rem;
+      padding: 0.75rem 0.5rem;
       text-align: center;
 
       &:focus-visible {
@@ -362,7 +357,7 @@ nav a {
       }
 
       &.active {
-        background: linear-gradient(var(--primary) 0 0) center bottom / calc(100% - 0.8rem) 2px
+        background: linear-gradient(var(--primary) 0 0) center bottom / calc(100% - 1rem) 2px
           no-repeat;
 
         @media (forced-colors: active) {
@@ -370,6 +365,22 @@ nav a {
         }
       }
     }
+  }
+}
+
+@media screen and (min-width: 43.75em) and (max-width: 62.4375em) {
+  .sidebar::before,
+  .sidebar::after {
+    grid-row: 1 / 2;
+    grid-column: 1 / -1;
+  }
+
+  .actions {
+    align-self: end;
+  }
+
+  nav {
+    grid-column: 1 / -1;
   }
 }
 
@@ -383,7 +394,7 @@ nav a {
     height: 100vh;
     height: 100dvh;
     overflow-y: auto;
-    padding: 3rem 2.25rem 2rem calc(2.25rem + var(--gutter));
+    padding: 3rem 2.25rem 2.25rem calc(2.25rem + var(--gutter));
     background: var(--panel);
     scrollbar-color: var(--line-strong) var(--panel);
   }
@@ -476,12 +487,6 @@ nav a {
   .sidebar {
     gap: 1.5rem;
     padding-top: 2rem;
-  }
-
-  .photo img,
-  .photo .initials {
-    width: 104px;
-    height: 104px;
   }
 }
 

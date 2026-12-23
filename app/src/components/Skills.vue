@@ -16,7 +16,7 @@ const groups = uniqueArray(props.skills.map((x) => x.type)).map((type) => ({
   <section>
     <h2>Skills</h2>
     <dl>
-      <div v-for="group in groups" :key="group.type" class="group">
+      <div v-for="group in groups" :key="group.type" class="group entry">
         <dt>{{ group.type }}</dt>
         <dd>
           <ul>
@@ -30,7 +30,7 @@ const groups = uniqueArray(props.skills.map((x) => x.type)).map((type) => ({
 
 <style lang="scss" scoped>
 .group {
-  padding: 1.1rem 0;
+  padding: 1rem 0;
   border-top: 1px solid var(--line);
 
   &:last-child {
@@ -43,13 +43,13 @@ dt {
 }
 
 dd {
-  margin: 0.6rem 0 0;
+  margin: 0.5rem 0 0;
 }
 
 ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem 1.75rem;
+  gap: 0.5rem 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -60,14 +60,12 @@ li {
 }
 
 @media screen and (min-width: 43.75em) {
-  .group {
-    display: grid;
-    grid-template-columns: 10rem minmax(0, 1fr);
-    column-gap: 3.75rem;
-  }
-
   dd {
     margin: 0;
+  }
+
+  ul {
+    column-gap: 1.5rem;
   }
 }
 

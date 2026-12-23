@@ -34,8 +34,9 @@ defineProps({
   display: flex;
   flex-wrap: wrap;
   align-items: end;
+  align-items: last baseline;
   justify-content: space-between;
-  gap: 1rem 1.5rem;
+  gap: 1rem;
   padding: clamp(1.25rem, 5vw, 2.5rem);
   border-radius: 16px;
   background: var(--panel);
@@ -52,7 +53,9 @@ p {
   align-items: center;
 
   a {
-    padding-block: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-size: clamp(0.9375rem, 4.9vw, 1.5rem);
     font-weight: var(--weight-medium);
     letter-spacing: -0.01em;
@@ -75,7 +78,7 @@ a {
 ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.5rem;
+  gap: 0 clamp(0.75rem, 4vw, 1.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -83,7 +86,7 @@ ul {
   a {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: clamp(0.25rem, 1.8vw, 0.5rem);
     min-height: 44px;
     font-weight: var(--weight-medium);
     text-decoration: none;
