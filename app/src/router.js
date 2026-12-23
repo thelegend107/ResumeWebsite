@@ -1,5 +1,5 @@
 import { nextTick } from 'vue'
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
 import HomePage from './views/Home/HomePage.vue'
 import { loadResume } from './resume'
 
@@ -10,7 +10,8 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 export const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior(to, from, savedPosition) {
+  async scrollBehavior(to, from, savedPosition) {
+    if (from === START_LOCATION) await new Promise(requestAnimationFrame)
     if (savedPosition) return { ...savedPosition, behavior: 'instant' }
 
     const section = to.hash && document.getElementById(to.hash.slice(1))

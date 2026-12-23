@@ -54,7 +54,8 @@ button {
     transform: scale(0.97);
   }
 
-  &:disabled {
+  &:disabled,
+  &[aria-disabled='true'] {
     border-color: var(--line);
     color: var(--muted);
     cursor: default;
@@ -84,6 +85,10 @@ button {
     font-weight: var(--weight-display);
     line-height: 1.05;
     letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
     text-wrap: balance;
   }
 }
