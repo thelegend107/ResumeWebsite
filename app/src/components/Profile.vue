@@ -9,19 +9,23 @@ const paragraphs = props.user.description
   .split(/(?:<br\s*\/?>\s*){2,}/i)
   .map((x) => x.replace(/<br\s*\/?>/gi, ' ').trim())
   .filter(Boolean)
+  .map((x) => x.split(/(\S+-\S+)/))
 </script>
 
 <template>
   <section>
     <h2>About</h2>
-    <p v-for="(text, index) in paragraphs" :key="index">{{ text }}</p>
+    <p v-for="(parts, index) in paragraphs" :key="index">
+      <template v-for="(part, position) in parts" :key="position"
+        ><span v-if="position % 2" class="hyphenated">{{ part }}</span
+        ><template v-else>{{ part }}</template></template
+      >
+    </p>
   </section>
 </template>
 
 <style lang="scss" scoped>
 p {
-  max-width: 54ch;
-  line-height: 1.6;
   text-wrap: pretty;
 
   & + p {
@@ -29,9 +33,28 @@ p {
   }
 }
 
-@media screen and (min-width: 43.75em) {
+@media screen {
+  .hyphenated {
+    white-space: nowrap;
+  }
+
+  h2 {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
   p {
+    max-width: 54ch;
     font-size: var(--type-lead);
+    line-height: 1.6;
+  }
+
+  h2 + p {
+    max-width: 46ch;
+    font-size: var(--type-statement);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
   }
 }
 
