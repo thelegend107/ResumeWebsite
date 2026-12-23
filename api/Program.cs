@@ -5,31 +5,22 @@ using Microsoft.Extensions.Hosting;
 using Thelegend107.Data.Lib;
 using Thelegend107.Data.Lib.Services;
 
-static DatawarehouseContext DbContextInit()
-{
-    DatawarehouseContext dbContext = new DatawarehouseContext
-    (
-        new DbContextOptionsBuilder<DatawarehouseContext>().UseNpgsql(
-            Environment.GetEnvironmentVariable("datawarehousePostgreSqlDb")
-        ).Options
-    );
+string? connectionString = Environment.GetEnvironmentVariable("datawarehousePostgreSqlDb");
+DbContextOptions<DatawarehouseContext> contextOptions = new DbContextOptionsBuilder<DatawarehouseContext>().UseNpgsql(connectionString).Options;
 
-    return dbContext;
-}
-
-var host = new HostBuilder()
+IHost host = new HostBuilder()
     .ConfigureFunctionsWorkerDefaults()
     .ConfigureServices(services =>
     {
         services.AddApplicationInsightsTelemetryWorkerService();
         services.ConfigureFunctionsApplicationInsights();
 
-        services.AddScoped((s) => new UserService(DbContextInit()));
-        services.AddScoped((s) => new EducationService(DbContextInit()));
-        services.AddScoped((s) => new WorkExperienceService(DbContextInit()));
-        services.AddScoped((s) => new SkillService(DbContextInit()));
-        services.AddScoped((s) => new CertificateService(DbContextInit()));
-        services.AddScoped((s) => new LinkService(DbContextInit()));
+        services.AddScoped(_ => new UserService(new DatawarehouseContext(contextOptions)));
+        services.AddScoped(_ => new EducationService(new DatawarehouseContext(contextOptions)));
+        services.AddScoped(_ => new WorkExperienceService(new DatawarehouseContext(contextOptions)));
+        services.AddScoped(_ => new SkillService(new DatawarehouseContext(contextOptions)));
+        services.AddScoped(_ => new CertificateService(new DatawarehouseContext(contextOptions)));
+        services.AddScoped(_ => new LinkService(new DatawarehouseContext(contextOptions)));
     })
     .Build();
 
