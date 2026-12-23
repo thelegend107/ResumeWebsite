@@ -50,11 +50,11 @@ p {
   }
 
   h2 + p {
-    max-width: 46ch;
+    max-width: 44ch;
     font-size: var(--type-statement);
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
+    font-weight: var(--weight-medium);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
   }
 }
 

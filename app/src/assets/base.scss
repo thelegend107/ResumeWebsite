@@ -13,11 +13,14 @@
   --love-panel: #561129;
 
   --type-display: 2.5rem;
-  --type-statement: clamp(1.375rem, 1.05rem + 1.3vw, 1.875rem);
-  --type-heading: 1.75rem;
+  --type-name: 2.875rem;
+  --type-statement: clamp(1.375rem, 1rem + 1.7vw, 2.125rem);
+  --type-heading: clamp(1.5rem, 1.4rem + 0.4vw, 1.625rem);
   --type-title: 1.25rem;
   --type-lead: 1.125rem;
   --type-meta: 0.9375rem;
+
+  --section-gap: 3.5rem;
 
   --weight-medium: 550;
   --weight-bold: 700;
@@ -62,6 +65,12 @@
     --line-strong: color-mix(in oklab, white 52%, var(--panel));
     --primary: var(--accent);
     color: var(--text);
+  }
+}
+
+@media (min-width: 43.75em) {
+  :root {
+    --section-gap: 4.5rem;
   }
 }
 
