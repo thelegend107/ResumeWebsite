@@ -3,7 +3,7 @@ import SvgIcon from '@jamescoyle/vue-icon'
 import { getProfileIcon, profileIconSize } from '../icons'
 
 defineProps({
-  links: Array
+  links: { type: Array, required: true }
 })
 
 const readableUrl = (url) =>

@@ -3,7 +3,7 @@
 import { displayDateRange } from '../utils'
 
 defineProps({
-  workExperiences: Array
+  workExperiences: { type: Array, required: true }
 })
 </script>
 

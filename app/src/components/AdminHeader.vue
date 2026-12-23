@@ -1,15 +1,15 @@
 <script setup>
 import { ref } from 'vue';
 import { icons } from '../icons';
-import { getUserInfo, getGravatarProfilePic } from '../utils';
+import { getUserInfo, getGravatarUrl } from '../utils';
 import SvgIcon from '@jamescoyle/vue-icon';
 
 const userLogin = ref(null);
 const userImage = ref(null);
 
-getUserInfo().then(response => {
+getUserInfo().then(async response => {
     userLogin.value = response;
-    userImage.value = getGravatarProfilePic(response.userDetails, 25);
+    userImage.value = await getGravatarUrl(response.userDetails, 25);
 }).catch(error => {
     console.log(error);
 });

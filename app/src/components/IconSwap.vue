@@ -2,10 +2,10 @@
 import SvgIcon from '@jamescoyle/vue-icon'
 
 defineProps({
-  from: String,
-  to: String,
+  from: { type: String, required: true },
+  to: { type: String, required: true },
   isSwapped: Boolean,
-  size: Number
+  size: { type: Number, required: true }
 })
 </script>
 
