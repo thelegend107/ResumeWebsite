@@ -1,30 +1,53 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import SvgIcon from '@jamescoyle/vue-icon'
 import SocialStack from './SocialStack.vue'
+import IconSwap from './IconSwap.vue'
+import { controlIconSize, icons } from '../icons'
 import { theme, toggleTheme } from '../theme'
-import { getGravatarProfilePic, getIconPath, getUserInfo, iconSize } from '../utils'
+import { getGravatarUrl, getUserInfo } from '../utils'
 
 const props = defineProps({
-  user: Object,
-  links: Array,
-  sections: Array
+  user: { type: Object, required: true },
+  links: { type: Array, required: true },
+  sections: { type: Array, required: true }
 })
 
 const fullName = props.user.firstName + ' ' + props.user.lastName
 
 // Special Request :*
 const loved = ref(false)
+watch(loved, (isLoved) => document.documentElement.toggleAttribute('data-loved', isLoved))
 
 const userLogin = ref(null)
 getUserInfo()
   .then((response) => (userLogin.value = response))
   .catch(() => {})
 
+const photoUrl = ref(null)
+const isPhotoMissing = ref(false)
+getGravatarUrl(props.user.email, 400)
+  .then((url) => (photoUrl.value = url))
+  .catch(() => (isPhotoMissing.value = true))
+
+const initials = [props.user.firstName, props.user.lastName].map((x) => x?.[0]).join('')
+
 const active = ref(props.sections[0]?.id)
+const chosen = ref(null)
+
+function choose(id) {
+  chosen.value = id
+  active.value = id
+}
+
+function releaseChoice() {
+  chosen.value = null
+}
 
 function updateActive() {
-  const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2
+  if (chosen.value) return
+
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
   const passed = props.sections.filter(
     (x) => document.getElementById(x.id)?.getBoundingClientRect().top <= window.innerHeight * 0.3
   )
@@ -32,12 +55,30 @@ function updateActive() {
   active.value = (current.at(-1) ?? props.sections[0])?.id
 }
 
+// On phones the section bar scrolls sideways: keep the active link in view
+const nav = ref(null)
+watch(active, async () => {
+  await nextTick()
+  const link = nav.value?.querySelector('.active')
+  if (!link) return
+
+  const isMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  nav.value.scrollTo({
+    left: link.offsetLeft - 20,
+    behavior: isMotionReduced ? 'instant' : 'smooth'
+  })
+})
+
+const scrollGestures = ['wheel', 'touchmove', 'pointerdown', 'keydown']
+
 onMounted(() => {
   updateActive()
+  scrollGestures.forEach((x) => window.addEventListener(x, releaseChoice, { passive: true }))
   window.addEventListener('scroll', updateActive, { passive: true })
   window.addEventListener('resize', updateActive)
 })
 onUnmounted(() => {
+  scrollGestures.forEach((x) => window.removeEventListener(x, releaseChoice))
   window.removeEventListener('scroll', updateActive)
   window.removeEventListener('resize', updateActive)
 })
@@ -49,7 +90,15 @@ const print = () => window.print()
   <header class="sidebar">
     <div class="identity">
       <div class="photo">
-        <img :src="getGravatarProfilePic(user.email, 400)" alt="" width="144" height="144" />
+        <span v-if="isPhotoMissing" class="initials" aria-hidden="true">{{ initials }}</span>
+        <img
+          v-else-if="photoUrl"
+          :src="photoUrl"
+          :alt="`Portrait of ${fullName}`"
+          width="144"
+          height="144"
+          @error="isPhotoMissing = true"
+        />
         <button
           class="heart"
           :class="{ loved }"
@@ -57,7 +106,12 @@ const print = () => window.print()
           :aria-pressed="loved"
           @click="loved = !loved"
         >
-          <svg-icon type="mdi" :path="getIconPath(loved ? 'heart' : 'heartoutline')" :size="22" />
+          <IconSwap
+            :from="icons.heartOutline"
+            :to="icons.heart"
+            :is-swapped="loved"
+            :size="controlIconSize"
+          />
         </button>
       </div>
       <div class="name">
@@ -67,20 +121,21 @@ const print = () => window.print()
       <SocialStack :links="links" />
     </div>
 
-    <nav aria-label="Sections">
+    <nav ref="nav" aria-label="Sections">
       <router-link
         v-for="section in sections"
         :key="section.id"
         :to="{ hash: '#' + section.id }"
         :class="{ active: active === section.id }"
         :aria-current="active === section.id ? 'location' : null"
+        @click="choose(section.id)"
         >{{ section.label }}</router-link
       >
     </nav>
 
     <div class="actions">
       <button class="btn" @click="print">
-        <svg-icon type="mdi" :path="getIconPath('print')" :size="iconSize" />
+        <svg-icon type="mdi" :path="icons.pdf" :size="controlIconSize" />
         Save as PDF
       </button>
       <button
@@ -89,10 +144,11 @@ const print = () => window.print()
         :title="theme === 'dark' ? 'Light theme' : 'Dark theme'"
         @click="toggleTheme"
       >
-        <svg-icon
-          type="mdi"
-          :path="getIconPath(theme === 'dark' ? 'light' : 'dark')"
-          :size="iconSize"
+        <IconSwap
+          :from="icons.light"
+          :to="icons.dark"
+          :is-swapped="theme === 'light'"
+          :size="controlIconSize"
         />
       </button>
       <a
@@ -102,11 +158,8 @@ const print = () => window.print()
         aria-label="Log out"
         title="Log out"
       >
-        <svg-icon type="mdi" :path="getIconPath('logoutvariant')" :size="iconSize" />
+        <svg-icon type="mdi" :path="icons.logOut" :size="controlIconSize" />
       </a>
-      <router-link v-else class="btn icon" to="/login" aria-label="Log in" title="Log in">
-        <svg-icon type="mdi" :path="getIconPath('loginvariant')" :size="iconSize" />
-      </router-link>
     </div>
   </header>
 </template>
@@ -116,12 +169,22 @@ const print = () => window.print()
   position: relative;
   width: fit-content;
 
-  img {
-    display: block;
+  img,
+  .initials {
+    display: grid;
+    place-items: center;
+    width: 144px;
+    height: 144px;
     border-radius: 50%;
     background: var(--line);
     object-fit: cover;
   }
+}
+
+.initials {
+  font-size: var(--type-display);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
 }
 
 .heart {
@@ -137,16 +200,29 @@ const print = () => window.print()
   background: var(--ground);
   color: var(--muted);
   cursor: pointer;
+  --swap-duration: 240ms;
+  --swap-scale: 0.6;
+  transition: color 140ms ease;
+
+  > span {
+    transition: transform 140ms var(--ease-out);
+  }
 
   &.loved {
     color: var(--love);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active > span {
+      transform: scale(0.9);
+    }
   }
 }
 
 .name {
   h1 {
-    font-size: 2.5rem;
-    font-weight: 750;
+    font-size: var(--type-display);
+    font-weight: var(--weight-display);
     line-height: 1.02;
     letter-spacing: -0.03em;
     text-wrap: balance;
@@ -154,7 +230,6 @@ const print = () => window.print()
 
   p {
     margin-top: 0.6rem;
-    font-size: 1.0625rem;
     color: var(--muted);
   }
 }
@@ -166,18 +241,24 @@ const print = () => window.print()
 
 nav a {
   color: var(--muted);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   text-decoration: none;
   white-space: nowrap;
+  transition: color 140ms ease;
 
-  &:hover,
   &.active {
     color: var(--text);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text);
+    }
   }
 }
 
 /* Phone and tablet: identity on top, section links stick while scrolling */
-@media screen and (max-width: 999px) {
+@media screen and (max-width: 62.4375em) {
   .sidebar {
     display: contents;
   }
@@ -189,7 +270,8 @@ nav a {
     background: var(--panel);
   }
 
-  .photo img {
+  .photo img,
+  .photo .initials {
     width: 104px;
     height: 104px;
   }
@@ -213,17 +295,23 @@ nav a {
     scrollbar-width: none;
 
     a {
+      flex: none;
+      min-width: 44px;
       padding: 0.8rem 0;
-      box-shadow: inset 0 0 0 transparent;
+      text-align: center;
 
       &.active {
         box-shadow: inset 0 -2px 0 var(--primary);
+
+        @media (forced-colors: active) {
+          text-decoration: underline;
+        }
       }
     }
   }
 }
 
-@media screen and (min-width: 1000px) {
+@media screen and (min-width: 62.5em) {
   .sidebar {
     position: sticky;
     top: 0;
@@ -231,8 +319,9 @@ nav a {
     flex-direction: column;
     gap: 2.25rem;
     height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
-    padding: 3rem 2.25rem 2rem;
+    padding: 3rem 2.25rem 2rem calc(2.25rem + var(--gutter));
     background: var(--panel);
   }
 
@@ -245,21 +334,10 @@ nav a {
     display: grid;
 
     a {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
       padding: 0.45rem 0;
 
-      &::before {
-        content: '';
-        width: 0.5rem;
-        height: 0.5rem;
-        border-radius: 50%;
-        background: var(--line-strong);
-      }
-
-      &.active::before {
-        background: var(--primary);
+      &.active {
+        font-weight: var(--weight-bold);
       }
     }
   }
@@ -269,13 +347,14 @@ nav a {
   }
 }
 
-@media screen and (min-width: 1000px) and (max-height: 760px) {
+@media screen and (min-width: 62.5em) and (max-height: 760px) {
   .sidebar {
     gap: 1.5rem;
     padding-top: 2rem;
   }
 
-  .photo img {
+  .photo img,
+  .photo .initials {
     width: 104px;
     height: 104px;
   }

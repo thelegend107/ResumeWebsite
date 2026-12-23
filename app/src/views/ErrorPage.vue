@@ -1,38 +1,26 @@
 <script setup>
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
-import { statusCode, getIconPath, iconSize } from '../utils';
-import SvgIcon from '@jamescoyle/vue-icon';
+import { useRoute } from 'vue-router'
+import SvgIcon from '@jamescoyle/vue-icon'
+import { controlIconSize, icons } from '../icons'
+import { statusCode } from '../utils'
 
-const router = useRouter();
-const h1Text = ref(statusCode[404].name);
-const h3Texts = ref(statusCode[404].description);
-
-switch (router.currentRoute.value.name) {
-    case "Unauthorized":
-        h1Text.value = statusCode[401].name;
-        h3Texts.value = statusCode[401].description;
-        break;
-    case "Forbidden":
-        h1Text.value = statusCode[403].name;
-        h3Texts.value = statusCode[403].description;
-        break;
-    default:
-        h1Text.value = statusCode[404].name;
-        h3Texts.value = statusCode[404].description;
-        break;
-}
+const { status } = useRoute().meta
+const { name, description } = statusCode[status]
 </script>
 
 <template>
-    <main class="centered">
-        <h1>{{ h1Text }}</h1>
-        <div>
-            <p v-for="(t, index) in h3Texts" :key="index">{{ t }}</p>
-        </div>
-        <button class="btn" @click="router.push({ name: 'Home' })">
-            <svg-icon type="mdi" :path="getIconPath('home')" :size="iconSize"></svg-icon>
-            Home
-        </button>
-    </main>
+  <main class="centered" tabindex="-1">
+    <h1>{{ name }}</h1>
+    <div>
+      <p v-for="line in description" :key="line">{{ line }}</p>
+    </div>
+    <router-link v-if="status === 401" class="btn" :to="{ name: 'Login' }">
+      <svg-icon type="mdi" :path="icons.logIn" :size="controlIconSize" />
+      Log in
+    </router-link>
+    <router-link class="btn" :to="{ name: 'Home' }">
+      <svg-icon type="mdi" :path="icons.home" :size="controlIconSize" />
+      Home
+    </router-link>
+  </main>
 </template>

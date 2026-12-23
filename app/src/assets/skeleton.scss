@@ -1,0 +1,95 @@
+.skeleton i {
+  display: block;
+  height: 1rem;
+  margin-bottom: 0.9rem;
+  border-radius: 10px;
+  background: var(--line);
+  animation: skeleton-pulse 1.4s ease-in-out infinite alternate;
+
+  &.short {
+    width: 55%;
+  }
+
+  &.heading {
+    width: 9rem;
+    height: 1.75rem;
+    margin: 0 0 1.75rem;
+  }
+
+  &:not(:first-child).heading {
+    margin-top: 4.5rem;
+  }
+
+  &.photo {
+    width: 104px;
+    height: 104px;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+  }
+
+  &.name {
+    width: 80%;
+    height: 2.5rem;
+  }
+}
+
+.skeleton .slow {
+  visibility: hidden;
+  margin-bottom: 1.75rem;
+  color: var(--muted);
+  animation: reveal-slow-notice 1ms 6s forwards;
+}
+
+[data-page='other'] .skeleton {
+  display: none;
+}
+
+.skeleton-side {
+  padding: 2rem 1.25rem;
+  background: var(--panel);
+}
+
+.skeleton-main {
+  max-width: 62rem;
+  padding: 2.5rem 1.25rem;
+}
+
+@keyframes reveal-slow-notice {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes skeleton-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (min-width: 62.5em) {
+  .skeleton {
+    --gutter: max(0px, (100vw - 90rem) / 2);
+    display: grid;
+    grid-template-columns: calc(21rem + var(--gutter)) minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .skeleton-side {
+    padding: 3rem 2.25rem 3rem calc(2.25rem + var(--gutter));
+  }
+
+  .skeleton-main {
+    padding: 4rem clamp(2.5rem, 6vw, 6rem);
+  }
+
+  .skeleton i.photo {
+    width: 144px;
+    height: 144px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton i {
+    animation: none;
+  }
+}

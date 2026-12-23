@@ -1,26 +1,29 @@
 <script setup>
 import SvgIcon from '@jamescoyle/vue-icon'
-import { getIconPath } from '../utils'
+import { getProfileIcon, profileIconSize } from '../icons'
 
 defineProps({
-  links: Array
+  links: { type: Array, required: true }
 })
 
-const printUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').replace(/\/$/, '')
+const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').replace(/\/$/, '')
 </script>
 
 <template>
   <ul class="social-stack">
-    <li v-for="link in links" :key="link.id" :class="{ 'no-print': link.name === 'PDF' }">
+    <li v-for="link in links" :key="link.id" :class="{ email: link.name === 'Email' }">
+      <a v-if="link.name === 'Email'" :href="link.url">{{ readableUrl(link.url) }}</a>
       <a
+        v-else
+        class="icon"
         :href="link.url"
         :aria-label="link.name"
         :title="link.name"
         target="_blank"
         rel="noopener noreferrer"
       >
-        <svg-icon type="mdi" :path="getIconPath(link.name)" :size="24" />
-        <span class="print-url">{{ printUrl(link.url) }}</span>
+        <svg-icon type="mdi" :path="getProfileIcon(link.name)" :size="profileIconSize" />
+        <span class="print-url">{{ readableUrl(link.url) }}</span>
       </a>
     </li>
   </ul>
@@ -30,21 +33,37 @@ const printUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').repl
 .social-stack {
   display: flex;
   flex-wrap: wrap;
-  margin: 0 0 0 -10px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-a {
+.email {
+  flex-basis: 100%;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: var(--weight-medium);
+    overflow-wrap: anywhere;
+  }
+}
+
+.icon {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
+  margin-left: -10px;
+  margin-right: 10px;
   border-radius: 10px;
   color: var(--text);
 
-  &:hover {
-    color: var(--primary);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--primary);
+    }
   }
 }
 
@@ -55,22 +74,29 @@ a {
 @media print {
   .social-stack {
     gap: 2pt 14pt;
-    margin: 0;
   }
 
-  a {
+  .email {
+    flex-basis: auto;
+  }
+
+  .email a,
+  .icon {
     display: inline;
+    min-height: 0;
+    margin: 0;
+    color: var(--text);
+    font-size: 9pt;
+    font-weight: 400;
     text-decoration: none;
   }
 
-  svg,
-  .no-print {
+  svg {
     display: none;
   }
 
   .print-url {
     display: inline;
-    font-size: 9pt;
   }
 }
 </style>
