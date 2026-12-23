@@ -3,7 +3,7 @@
 import { displayDateRange } from '../utils'
 
 defineProps({
-  workExperiences: Array
+  workExperiences: { type: Array, required: true }
 })
 </script>
 
@@ -27,6 +27,7 @@ defineProps({
 
 <style lang="scss" scoped>
 .timeline {
+  --rail: 0px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -75,15 +76,58 @@ defineProps({
   }
 }
 
-.employer {
-  margin-top: 0.15rem;
-  color: var(--primary);
-  font-weight: 550;
+/* The rail fills to mid-screen as you scroll back through the jobs */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0.6rem;
+        bottom: 0;
+        left: calc(var(--rail) + 13px / 2 - 1px);
+        width: 2px;
+        background: var(--primary);
+        transform-origin: top;
+        animation: fill-rail linear both;
+        animation-timeline: view(block 50% 50%);
+      }
+
+      > li::after {
+        z-index: 1;
+        animation: reach-dot linear both;
+        animation-timeline: view(block 50% 50%);
+      }
+    }
+  }
 }
 
-@media screen and (min-width: 700px) {
-  .timeline > li {
+@keyframes fill-rail {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes reach-dot {
+  to {
+    border-color: var(--primary);
+  }
+}
+
+.employer {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+}
+
+@media screen and (min-width: 43.75em) {
+  .timeline {
     --rail: 11.5rem;
+  }
+
+  .timeline > li {
     display: grid;
     grid-template-columns: 10rem minmax(0, 1fr);
     column-gap: 3.75rem;
@@ -107,6 +151,7 @@ defineProps({
   .timeline > li {
     position: relative;
     padding: 0 0 9pt;
+    break-inside: avoid;
 
     &::before,
     &::after {

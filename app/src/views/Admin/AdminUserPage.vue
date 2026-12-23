@@ -1,5 +1,3 @@
 <template>
-    <div class="card">
-        User stuff goes here
-    </div>
+  <div class="card">User stuff goes here</div>
 </template>

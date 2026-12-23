@@ -28,8 +28,14 @@ npm run dev
 npm run build
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### Lint and Fix with [ESLint](https://eslint.org/)
 
 ```sh
 npm run lint
+```
+
+### Check Lint and Formatting without Changing Files
+
+```sh
+npm run lint:check
 ```
