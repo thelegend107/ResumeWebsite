@@ -62,7 +62,7 @@ button {
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -79,7 +79,7 @@ button {
   left: 50%;
   z-index: 2;
   padding: 0.2rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--radius-note);
   background: var(--text);
   color: var(--panel);
   font-size: var(--type-meta);

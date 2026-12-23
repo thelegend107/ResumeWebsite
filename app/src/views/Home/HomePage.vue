@@ -91,7 +91,7 @@ async function retry() {
   left: 0.75rem;
   z-index: 2;
   padding: 0.5rem 1rem;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--text);
   color: var(--ground);
 

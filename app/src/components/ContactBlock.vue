@@ -38,7 +38,7 @@ defineProps({
   justify-content: space-between;
   gap: 1rem;
   padding: clamp(1.25rem, 5vw, 2.5rem);
-  border-radius: 16px;
+  border-radius: var(--radius-surface);
   background: var(--panel);
   --map: right -495px / 60rem;
 }

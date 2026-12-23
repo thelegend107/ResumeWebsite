@@ -72,7 +72,7 @@ const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').r
   height: 44px;
   margin-left: -13px;
   margin-right: 13px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   color: var(--text);
 
   @media (hover: hover) and (pointer: fine) {
