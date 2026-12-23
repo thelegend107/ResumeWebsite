@@ -11,16 +11,15 @@ namespace ResumeAPI
     /// </summary>
     public static class PublicJson
     {
-        private static readonly Dictionary<Type, string[]> PrivateFields = new()
+        private static readonly Dictionary<Type, string[]> PrivateFields = new Dictionary<Type, string[]>()
         {
             [typeof(User)] = new[] { nameof(User.PhoneNumber), nameof(User.AddressId) },
             [typeof(WorkExperience)] = new[] { nameof(WorkExperience.PayRate) },
         };
 
-        public static readonly JsonSerializerOptions Options = new()
+        public static readonly JsonSerializerOptions Options = new JsonSerializerOptions()
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-            WriteIndented = true,
             TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { RemovePrivateFields } },
         };
 
