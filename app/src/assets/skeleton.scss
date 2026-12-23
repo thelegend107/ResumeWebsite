@@ -16,7 +16,7 @@
     margin: 0 0 1.75rem;
   }
 
-  &:not(:first-child).heading {
+  + i.heading {
     margin-top: 4.5rem;
   }
 
@@ -34,8 +34,9 @@
 }
 
 .skeleton .slow {
+  position: absolute;
+  top: 0.75rem;
   visibility: hidden;
-  margin-bottom: 1.75rem;
   color: var(--muted);
   animation: reveal-slow-notice 1ms 6s forwards;
 }
@@ -50,6 +51,7 @@
 }
 
 .skeleton-main {
+  position: relative;
   max-width: 62rem;
   padding: 2.5rem 1.25rem;
 }
@@ -63,6 +65,21 @@
 @keyframes skeleton-pulse {
   to {
     opacity: 0.45;
+  }
+}
+
+@media (max-width: 62.4375em) {
+  .skeleton-side {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    align-items: center;
+    column-gap: 1.25rem;
+    min-height: 24rem;
+  }
+
+  .skeleton i.photo {
+    grid-row: span 2;
   }
 }
 
