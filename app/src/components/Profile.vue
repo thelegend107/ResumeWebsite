@@ -1,81 +1,40 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup>
-import { ref } from 'vue';
-import SvgIcon from '@jamescoyle/vue-icon';
-import { getGravatarProfilePic, getIconPath, headerIconSize } from '../utils';
-
 const props = defineProps({
-    user: Object
-});
+  user: Object
+})
 
-const profilePicSize = 250;
-const fullName = props.user.firstName + " " + props.user.lastName;
-
-// Special Request :*
-const profileHeartPath = ref(getIconPath('heartoutline'));
-const profileHeartColor = ref(false);
-function profileHeartPathToggle(){
-    if (profileHeartPath.value == getIconPath('heartoutline')){
-        profileHeartPath.value = getIconPath('heart');
-        profileHeartColor.value = true;
-    }
-    else{
-        profileHeartPath.value = getIconPath('heartoutline');
-        profileHeartColor.value = false;
-    }
-}
-
+// The database stores line breaks as <br>: a double one starts a new paragraph
+const paragraphs = props.user.description
+  .split(/(?:<br\s*\/?>\s*){2,}/i)
+  .map((x) => x.replace(/<br\s*\/?>/gi, ' ').trim())
+  .filter(Boolean)
 </script>
 
 <template>
-    <div class="profile">
-        <div class="profile-heart">
-            <svg-icon :class="{red: profileHeartColor}" @click="profileHeartPathToggle" type="mdi" :path="profileHeartPath" :size="headerIconSize" />
-        </div>
-        <img alt="profile pic from gravatar based on email hash" class="profile-pic" :src="getGravatarProfilePic(user.email)" :width="profilePicSize" :height="profilePicSize" />
-        <div class="aboutMe">
-            <h1>{{ fullName }}</h1>
-            <h2>{{ props.user.title }}</h2>
-            <p>{{ props.user.description.replaceAll('<br>', ' ') }}</p>
-        </div>
-    </div>
+  <section>
+    <h2>About</h2>
+    <p v-for="(text, index) in paragraphs" :key="index">{{ text }}</p>
+  </section>
 </template>
 
 <style lang="scss" scoped>
-.profile {
-    width: 100%;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    border-radius: 25px;
-    box-shadow: var(--box-shadow-1);
-    background-color: var(--vt-c-black);
-    padding: 1rem 2rem;
-    .profile-pic {
-        align-self: center;
-        border: 4px solid;
-        border-color: var(--primary);
-        border-radius: 100%;
-    }
-    .aboutMe {
-        h1 {
-            letter-spacing: 0.12rem;
-            font-weight: 550;
-            font-size: 45px;
-        }
-        p {
-            padding-top: 1rem;
-            text-align: left;
-        }
-    }
+p {
+  max-width: 62ch;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+
+  & + p {
+    margin-top: 1rem;
+  }
 }
 
-.profile-heart {
-    text-align: right;
-    cursor: pointer;
-}
-
-.red {
-    color: darkred;
+@media print {
+  p {
+    max-width: none;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
 }
 </style>
