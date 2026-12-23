@@ -41,6 +41,7 @@ defineProps({
   border-radius: var(--radius-surface);
   background: var(--panel);
   --map: right -495px / 60rem;
+  --peak: 0% 100%;
 }
 
 .contact h2 {
@@ -90,6 +91,20 @@ ul {
     min-height: 44px;
     font-weight: var(--weight-medium);
     text-decoration: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .contact::before {
+    animation: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    .contact::before {
+      animation: spread linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
   }
 }
 

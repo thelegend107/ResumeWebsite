@@ -44,7 +44,11 @@ onUnmounted(() => clearTimeout(resetTimer))
         :size="controlIconSize"
       />
     </button>
-    <span role="status" class="message">{{ message }}</span>
+    <span role="status" class="status">
+      <Transition name="pop">
+        <span v-if="message" class="message">{{ message }}</span>
+      </Transition>
+    </span>
   </span>
 </template>
 
@@ -66,18 +70,30 @@ button {
   background: transparent;
   color: inherit;
   cursor: pointer;
-  transition: transform 140ms var(--ease-out);
+  transition:
+    transform 140ms var(--ease-out),
+    color 140ms ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--primary);
+    }
+  }
 
   &:active {
     transform: scale(0.94);
   }
 }
 
-.message {
+.status {
   position: absolute;
   top: 100%;
   left: 50%;
   z-index: 2;
+}
+
+.message {
+  display: block;
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-note);
   background: var(--text);
@@ -86,15 +102,32 @@ button {
   font-weight: var(--weight-medium);
   white-space: nowrap;
   pointer-events: none;
-  transform: translateX(-50%);
+  translate: -50% 0;
+  transform-origin: top;
+}
 
-  &:empty {
-    padding: 0;
-  }
+.pop-enter-active {
+  transition:
+    opacity 140ms ease,
+    transform 180ms var(--ease-out);
+}
+
+.pop-leave-active {
+  transition: opacity 100ms ease;
+}
+
+.pop-enter-from {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.95);
+}
+
+.pop-leave-to {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button:active {
+  button:active,
+  .pop-enter-from {
     transform: none;
   }
 }

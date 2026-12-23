@@ -79,6 +79,7 @@
 
   .contours {
     --map: right top;
+    --peak: 50% 45%;
     position: relative;
     isolation: isolate;
 
@@ -92,6 +93,47 @@
       mask: url('./contours.svg') var(--map);
       pointer-events: none;
     }
+  }
+
+  .arrives,
+  .sidebar nav > * {
+    animation: arrive 240ms var(--ease-out);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .contours::before {
+    animation: spread 1100ms var(--ease-out);
+  }
+
+  :root[data-loved] .contours::before {
+    animation-name: spread-love;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes spread {
+  from {
+    clip-path: circle(0 at var(--peak));
+  }
+
+  to {
+    clip-path: circle(150% at var(--peak));
+  }
+}
+
+@keyframes spread-love {
+  from {
+    clip-path: circle(0 at var(--peak));
+  }
+
+  to {
+    clip-path: circle(150% at var(--peak));
   }
 }
 
