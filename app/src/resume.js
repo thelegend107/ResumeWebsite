@@ -7,20 +7,28 @@ export const resume = shallowRef(null)
 
 let pendingRequest = null
 
+const byId = (list) => [...(list ?? [])].sort((a, b) => a.id - b.id)
+
 function toResume(payload) {
   if (!payload?.user) throw new Error('The API returned no resume')
 
   const { user } = payload
-  const profiles = (payload.links ?? []).filter((x) => x.url && x.name !== 'PDF')
+  const profiles = byId(payload.links).filter((x) => x.url && x.name !== 'PDF')
   const email = user.email && { id: 'email', name: 'Email', url: 'mailto:' + user.email }
 
   return {
     user,
     links: email ? [email, ...profiles] : profiles,
-    workExperiences: payload.workExperiences ?? [],
-    skills: payload.skills ?? [],
-    educations: payload.educations ?? [],
-    certificates: payload.certificates ?? []
+    workExperiences: byId(payload.workExperiences).map((job) => ({
+      ...job,
+      workExperienceItems: byId(job.workExperienceItems)
+    })),
+    skills: byId(payload.skills),
+    educations: byId(payload.educations).map((education) => ({
+      ...education,
+      educationItems: byId(education.educationItems)
+    })),
+    certificates: byId(payload.certificates)
   }
 }
 
