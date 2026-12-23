@@ -20,13 +20,18 @@ const paragraphs = props.user.description
 
 <style lang="scss" scoped>
 p {
-  max-width: 62ch;
-  font-size: 1.1875rem;
+  max-width: 54ch;
   line-height: 1.6;
   text-wrap: pretty;
 
   & + p {
     margin-top: 1rem;
+  }
+}
+
+@media screen and (min-width: 43.75em) {
+  p {
+    font-size: var(--type-lead);
   }
 }
 

@@ -1,21 +1,13 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup>
 import SvgIcon from '@jamescoyle/vue-icon'
-import { mdiApplication, mdiDatabase } from '@mdi/js'
-import { getIconPath, uniqueArray, iconSize } from '../utils'
+import { controlIconSize, getSkillLogo } from '../icons'
+import { uniqueArray } from '../utils'
 import IconNextJs from './Icons/IconNextJs.vue'
-import IconNuxtJs from './Icons/IconNuxtJs.vue'
 
 const props = defineProps({
   skills: Array
 })
-
-// Only recognisable logos get an icon; generic placeholders just add noise
-const generic = [mdiApplication, mdiDatabase]
-const logo = (name) => {
-  const path = getIconPath(name)
-  return generic.includes(path) ? null : path
-}
 
 const groups = uniqueArray(props.skills.map((x) => x.type)).map((type) => ({
   type,
@@ -33,8 +25,12 @@ const groups = uniqueArray(props.skills.map((x) => x.type)).map((type) => ({
           <ul>
             <li v-for="name in group.names" :key="name">
               <IconNextJs v-if="name.toLowerCase() === 'next.js'" />
-              <IconNuxtJs v-else-if="name.toLowerCase() === 'nuxt.js'" />
-              <svg-icon v-else-if="logo(name)" type="mdi" :path="logo(name)" :size="iconSize" />
+              <svg-icon
+                v-else-if="getSkillLogo(name)"
+                type="mdi"
+                :path="getSkillLogo(name)"
+                :size="controlIconSize"
+              />
               <span>{{ name }}</span>
             </li>
           </ul>
@@ -75,7 +71,7 @@ li {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-weight: 550;
+  font-weight: var(--weight-medium);
 }
 
 svg {
@@ -83,7 +79,7 @@ svg {
   color: var(--muted);
 }
 
-@media screen and (min-width: 700px) {
+@media screen and (min-width: 43.75em) {
   .group {
     display: grid;
     grid-template-columns: 10rem minmax(0, 1fr);

@@ -33,6 +33,17 @@
     }
 }
 
+.skeleton .slow {
+    visibility: hidden;
+    margin-bottom: 1.75rem;
+    color: var(--muted);
+    animation: reveal-slow-notice 1ms 6s forwards;
+}
+
+[data-page='other'] .skeleton {
+    display: none;
+}
+
 .skeleton-side {
     padding: 2rem 1.25rem;
     background: var(--panel);
@@ -43,21 +54,28 @@
     padding: 2.5rem 1.25rem;
 }
 
+@keyframes reveal-slow-notice {
+    to {
+        visibility: visible;
+    }
+}
+
 @keyframes skeleton-pulse {
     to {
         opacity: 0.45;
     }
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
     .skeleton {
+        --gutter: max(0px, (100vw - 90rem) / 2);
         display: grid;
-        grid-template-columns: 21rem minmax(0, 1fr);
+        grid-template-columns: calc(21rem + var(--gutter)) minmax(0, 1fr);
         min-height: 100vh;
     }
 
     .skeleton-side {
-        padding: 3rem 2.25rem;
+        padding: 3rem 2.25rem 3rem calc(2.25rem + var(--gutter));
     }
 
     .skeleton-main {

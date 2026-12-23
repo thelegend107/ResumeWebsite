@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
-import { getUserInfo, getGravatarProfilePic, getIconPath } from '../utils';
+import { icons } from '../icons';
+import { getUserInfo, getGravatarProfilePic } from '../utils';
 import SvgIcon from '@jamescoyle/vue-icon';
 
 const userLogin = ref(null);
@@ -27,7 +28,7 @@ getUserInfo().then(response => {
                 <a href="#">Logout</a>
             </div>
         </div>
-        <router-link to="/"><SvgIcon type="mdi" :path="getIconPath('home')" />HOME</router-link>
+        <router-link to="/"><SvgIcon type="mdi" :path="icons.home" />HOME</router-link>
 
     </header>
 </template>

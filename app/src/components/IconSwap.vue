@@ -1,0 +1,43 @@
+<script setup>
+import SvgIcon from '@jamescoyle/vue-icon'
+
+defineProps({
+  from: String,
+  to: String,
+  isSwapped: Boolean,
+  size: Number
+})
+</script>
+
+<template>
+  <span class="icon-swap" :class="{ swapped: isSwapped }" aria-hidden="true">
+    <span><svg-icon type="mdi" :path="from" :size="size" /></span>
+    <span><svg-icon type="mdi" :path="to" :size="size" /></span>
+  </span>
+</template>
+
+<style lang="scss" scoped>
+.icon-swap {
+  display: inline-grid;
+
+  > span {
+    display: grid;
+    grid-area: 1 / 1;
+    transition:
+      opacity 160ms ease,
+      transform var(--swap-duration, 200ms) var(--swap-ease, var(--ease-out));
+  }
+
+  &:not(.swapped) > :last-child,
+  &.swapped > :first-child {
+    opacity: 0;
+    transform: scale(var(--swap-scale, 0.8));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap > span {
+    transform: none !important;
+  }
+}
+</style>

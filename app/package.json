@@ -13,11 +13,9 @@
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@jamescoyle/vue-icon": "^0.1.2",
     "@mdi/js": "^7.3.67",
-    "axios": "^1.6.2",
     "crypto-js": "^4.2.0",
     "vue": "^3.3.13",
-    "vue-router": "^4.2.5",
-    "vue3-toastify": "^0.1.14"
+    "vue-router": "^4.2.5"
   },
   "devDependencies": {
     "@rushstack/eslint-patch": "^1.6.1",
@@ -27,7 +25,6 @@
     "eslint-plugin-vue": "^9.19.2",
     "prettier": "^3.1.1",
     "sass": "^1.69.5",
-    "sass-loader": "^13.3.2",
     "vite": "^6.4.6"
   }
 }
