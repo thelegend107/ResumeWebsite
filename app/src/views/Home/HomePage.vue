@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import CopyButton from '../../components/CopyButton.vue'
+import ContactBlock from '../../components/ContactBlock.vue'
 import SideBar from '../../components/SideBar.vue'
 import Profile from '../../components/Profile.vue'
 import WorkExperience from '../../components/WorkExperience.vue'
@@ -28,7 +28,7 @@ const sections = computed(() => {
   ].filter((x) => x.show)
 })
 
-const email = computed(() => resume.value?.links.find((x) => x.name === 'Email'))
+const profiles = computed(() => resume.value?.links.filter((x) => x.name !== 'Email') ?? [])
 
 const has = (id) => sections.value.some((x) => x.id === id)
 
@@ -63,16 +63,10 @@ async function retry() {
         id="certificates"
         :certificates="[...resume.certificates].sort(latestIssued)"
       />
-      <section v-if="email" class="closing">
-        <h2>Get in touch</h2>
-        <p>
-          <a :href="email.url">{{ resume.user.email }}</a>
-          <CopyButton :text="resume.user.email" label="Copy email address" />
-        </p>
-      </section>
+      <ContactBlock v-if="resume.user.email" :email="resume.user.email" :profiles="profiles" />
     </main>
   </div>
-  <main v-else class="centered" tabindex="-1">
+  <main v-else class="centered frame" tabindex="-1">
     <h1>The resume didn't load</h1>
     <p role="status">
       {{
@@ -81,7 +75,7 @@ async function retry() {
           : "The server didn't answer. It may still be waking up."
       }}
     </p>
-    <button class="btn" :aria-disabled="isRetrying" @click="retry">
+    <button class="btn solid" :aria-disabled="isRetrying" @click="retry">
       {{ isRetrying ? 'Loading' : 'Try again' }}
     </button>
     <p>
@@ -104,52 +98,6 @@ async function retry() {
   &:not(:focus) {
     clip-path: inset(50%);
     pointer-events: none;
-  }
-
-  @media print {
-    display: none;
-  }
-}
-
-.closing {
-  padding: clamp(1.25rem, 5vw, 2.5rem);
-  border-radius: 16px;
-  background: var(--primary);
-  color: var(--ground);
-
-  h2 {
-    margin-bottom: 0.5rem;
-  }
-
-  p {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  a {
-    padding-block: 0.4rem;
-    color: inherit;
-    font-size: clamp(0.9375rem, 4.9vw, 1.75rem);
-    font-weight: var(--weight-medium);
-    letter-spacing: -0.01em;
-    text-decoration-thickness: 1px;
-    overflow-wrap: anywhere;
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        text-decoration-thickness: 3px;
-      }
-    }
-  }
-
-  :focus-visible {
-    outline-color: currentColor;
-  }
-
-  ::selection {
-    background: var(--ground);
-    color: var(--primary);
   }
 
   @media print {

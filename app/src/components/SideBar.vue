@@ -105,7 +105,7 @@ const print = () => window.print()
 </script>
 
 <template>
-  <header class="sidebar">
+  <header class="sidebar frame">
     <div class="identity">
       <div class="photo">
         <span v-if="isPhotoMissing" class="initials" aria-hidden="true">{{ initials }}</span>
@@ -157,7 +157,7 @@ const print = () => window.print()
     </nav>
 
     <div class="actions">
-      <button class="btn" @click="print">
+      <button class="btn solid" @click="print">
         <svg-icon type="mdi" :path="icons.pdf" :size="controlIconSize" />
         Save as PDF
       </button>
@@ -220,12 +220,11 @@ const print = () => window.print()
   height: 44px;
   border: 4px solid var(--panel);
   border-radius: 50%;
-  background: var(--ground);
-  color: var(--muted);
+  background: var(--text);
+  color: var(--panel);
   cursor: pointer;
   --swap-duration: 240ms;
   --swap-scale: 0.6;
-  transition: color 140ms ease;
 
   > span {
     transition: transform 140ms var(--ease-out);
@@ -364,6 +363,7 @@ nav a {
     overflow-y: auto;
     padding: 3rem 2.25rem 2rem calc(2.25rem + var(--gutter));
     background: var(--panel);
+    scrollbar-color: var(--line-strong) var(--panel);
   }
 
   .identity {

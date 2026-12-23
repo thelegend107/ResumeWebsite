@@ -8,7 +8,7 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#1b1922" />
+    <meta name="theme-color" content="#2a1650" />
     <link rel="icon" href="/favicon.ico" />
     <title>Moe Ayoub - Full-Stack Engineer Resume</title>
     <meta property="og:type" content="profile" />
@@ -39,7 +39,7 @@
         var theme = saved === 'light' || saved === 'dark' ? saved : system
         document.documentElement.dataset.theme = theme
         if (theme === 'light')
-          document.querySelector('meta[name="theme-color"]').content = '#f4f1f9'
+          document.querySelector('meta[name="theme-color"]').content = '#42167e'
         if (location.pathname !== '/') {
           document.documentElement.dataset.page = 'other'
           return
@@ -65,7 +65,7 @@
     <div id="app">
       <!-- Shown until the API answers; mirrors the page layout -->
       <div class="skeleton" role="status" aria-label="Loading resume">
-        <div class="skeleton-side">
+        <div class="skeleton-side frame">
           <i class="photo"></i><i class="name"></i><i class="short"></i>
         </div>
         <div class="skeleton-main">
@@ -78,7 +78,7 @@
       </div>
     </div>
     <noscript>
-      <main class="centered">
+      <main class="centered frame">
         <h1>Moe Ayoub</h1>
         <p>This resume needs JavaScript to load. Turn it on and refresh the page.</p>
       </main>

@@ -8,13 +8,15 @@
   color-scheme: dark;
 
   --ground: #131217;
-  --panel: #1b1922;
+  --panel: #2a1650;
   --line: #2e2b38;
   --line-strong: #726c83;
   --text: #edebf2;
   --muted: #aca6ba;
   --primary: #ba85ff;
+  --accent: #ffcb6b;
   --love: #f0506e;
+  --love-panel: #561129;
 
   --type-display: 2.5rem;
   --type-statement: clamp(1.375rem, 1.05rem + 1.3vw, 1.875rem);
@@ -38,17 +40,19 @@
   color-scheme: light;
 
   --ground: #ffffff;
-  --panel: #f4f1f9;
+  --panel: #42167e;
   --line: #dfd9e8;
   --line-strong: #8d859c;
   --text: #1c1924;
   --muted: #5e576c;
   --primary: #7a22cc;
   --love: #c81e44;
+  --love-panel: #8a1538;
 }
 
 :root[data-loved] {
   --primary: var(--love);
+  --panel: var(--love-panel);
   transition: --primary 320ms ease;
 }
 
@@ -58,6 +62,18 @@
 
 :root[data-switching-theme] {
   transition: none;
+}
+
+@media screen {
+  .frame {
+    --ground: var(--panel);
+    --text: #ffffff;
+    --muted: color-mix(in oklab, white 74%, var(--panel));
+    --line: color-mix(in oklab, white 24%, var(--panel));
+    --line-strong: color-mix(in oklab, white 52%, var(--panel));
+    --primary: var(--accent);
+    color: var(--text);
+  }
 }
 
 ::view-transition {

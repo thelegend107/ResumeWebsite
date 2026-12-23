@@ -9,7 +9,7 @@ const { name, description } = statusCode[status]
 </script>
 
 <template>
-  <main class="centered" tabindex="-1">
+  <main class="centered frame" tabindex="-1">
     <h1>{{ name }}</h1>
     <div>
       <p v-for="line in description" :key="line">{{ line }}</p>
@@ -18,7 +18,7 @@ const { name, description } = statusCode[status]
       <svg-icon type="mdi" :path="icons.logIn" :size="controlIconSize" />
       Log in
     </router-link>
-    <router-link class="btn" :to="{ name: 'Home' }">
+    <router-link class="btn solid" :to="{ name: 'Home' }">
       <svg-icon type="mdi" :path="icons.home" :size="controlIconSize" />
       Home
     </router-link>
