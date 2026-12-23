@@ -1,4 +1,6 @@
 import {
+  mdiCheck,
+  mdiContentCopy,
   mdiFilePdfBox,
   mdiGithub,
   mdiHeart,
@@ -19,7 +21,9 @@ export const controlIconSize = 20
 export const profileIconSize = 24
 
 export const icons = {
+  copy: mdiContentCopy,
   dark: mdiWeatherNight,
+  done: mdiCheck,
   github: mdiGithub,
   heart: mdiHeart,
   heartOutline: mdiHeartOutline,
