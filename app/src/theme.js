@@ -1,7 +1,9 @@
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 
 const root = document.documentElement
 const systemLight = window.matchMedia('(prefers-color-scheme: light)')
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const REVEAL_MS = 450
 
 function savedTheme() {
   try {
@@ -24,13 +26,44 @@ function applyTheme(name) {
     .trim()
 }
 
-export function toggleTheme() {
-  applyTheme(theme.value === 'dark' ? 'light' : 'dark')
+async function revealFrom(button, update) {
+  const { left, top, width, height } = button.getBoundingClientRect()
+  const x = left + width / 2
+  const y = top + height / 2
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+
+  const transition = document.startViewTransition(async () => {
+    update()
+    await nextTick()
+  })
   try {
-    localStorage.setItem('theme', theme.value)
+    await transition.ready
+  } catch {
+    return
+  }
+
+  root.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+    {
+      duration: REVEAL_MS,
+      easing: getComputedStyle(root).getPropertyValue('--ease-in-out'),
+      pseudoElement: '::view-transition-new(root)'
+    }
+  )
+}
+
+export function toggleTheme(event) {
+  const next = theme.value === 'dark' ? 'light' : 'dark'
+  try {
+    localStorage.setItem('theme', next)
   } catch {
     // Storage blocked: the choice lasts for this visit only
   }
+
+  const isPointer = event.detail > 0
+  if (!isPointer || reducedMotion.matches || !document.startViewTransition) return applyTheme(next)
+
+  revealFrom(event.currentTarget, () => applyTheme(next))
 }
 
 // Follow the system until the visitor picks a theme
