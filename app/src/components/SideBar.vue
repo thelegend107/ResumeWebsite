@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import SvgIcon from '@jamescoyle/vue-icon'
 import SocialStack from './SocialStack.vue'
 import IconSwap from './IconSwap.vue'
+import SaveIcon from './SaveIcon.vue'
 import { controlIconSize, icons } from '../icons'
 import { repaintFrom } from '../reveal'
 import { theme, toggleTheme } from '../theme'
@@ -79,11 +80,28 @@ function updateActive() {
 
 // On phones the section bar scrolls sideways: keep the active link in view
 const nav = ref(null)
+const bar = ref(null)
+
+function placeBar() {
+  const link = nav.value?.querySelector('.active')
+  if (!link) return
+
+  const inset = parseFloat(getComputedStyle(link).paddingLeft)
+  const width = link.offsetWidth - inset * 2
+  bar.value = { transform: `translateX(${link.offsetLeft + inset}px) scaleX(${width})` }
+}
+
+function onResize() {
+  updateActive()
+  placeBar()
+}
+
 watch(active, async () => {
   await nextTick()
   const link = nav.value?.querySelector('.active')
   if (!link) return
 
+  placeBar()
   const isMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   nav.value.scrollTo({
     left: link.offsetLeft - 20,
@@ -98,14 +116,16 @@ onMounted(() => {
   const isNewVisit = performance.getEntriesByType('navigation')[0]?.type === 'navigate'
   if (linked && isNewVisit) choose(linked.id)
   updateActive()
+  placeBar()
+  document.fonts.ready.then(placeBar)
   scrollGestures.forEach((x) => window.addEventListener(x, startGesture, { passive: true }))
   window.addEventListener('scroll', updateActive, { passive: true })
-  window.addEventListener('resize', updateActive)
+  window.addEventListener('resize', onResize)
 })
 onUnmounted(() => {
   scrollGestures.forEach((x) => window.removeEventListener(x, startGesture))
   window.removeEventListener('scroll', updateActive)
-  window.removeEventListener('resize', updateActive)
+  window.removeEventListener('resize', onResize)
 })
 
 const print = () => window.print()
@@ -113,7 +133,7 @@ const print = () => window.print()
 
 <template>
   <header class="sidebar frame contours">
-    <div class="identity">
+    <div class="identity arrives">
       <div class="photo">
         <span v-if="isPhotoMissing" class="initials" aria-hidden="true">{{ initials }}</span>
         <img
@@ -161,11 +181,12 @@ const print = () => window.print()
         @click="choose(section.id)"
         >{{ section.label }}</router-link
       >
+      <span v-if="bar" class="bar" :style="bar" aria-hidden="true"></span>
     </nav>
 
-    <div class="actions">
+    <div class="actions arrives">
       <button class="btn solid" @click="print">
-        <svg-icon type="mdi" :path="icons.save" :size="controlIconSize" />
+        <SaveIcon :size="controlIconSize" />
         Save as PDF
       </button>
       <button
@@ -243,6 +264,12 @@ const print = () => window.print()
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover > span {
+        transform: scale(1.1);
+      }
+    }
+
     &:active > span {
       transform: scale(0.9);
     }
@@ -275,7 +302,8 @@ const print = () => window.print()
   gap: 0.5rem;
 }
 
-.rail {
+.rail,
+.bar {
   display: none;
 }
 
@@ -295,6 +323,15 @@ nav a {
       color: var(--text);
     }
   }
+}
+
+.sidebar {
+  --peak: calc(1.25rem + var(--photo) / 2) calc(2rem + var(--photo) / 2);
+}
+
+.actions .icon {
+  --swap-turn: 60deg;
+  --swap-duration: 280ms;
 }
 
 /* Phone and tablet: identity on top, section links stick while scrolling */
@@ -357,14 +394,23 @@ nav a {
       }
 
       &.active {
-        background: linear-gradient(var(--primary) 0 0) center bottom / calc(100% - 1rem) 2px
-          no-repeat;
-
         @media (forced-colors: active) {
           text-decoration: underline;
         }
       }
     }
+  }
+
+  .bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 1px;
+    height: 2px;
+    background: var(--primary);
+    transform-origin: left;
+    transition: transform 260ms var(--ease-out);
   }
 }
 
@@ -395,6 +441,7 @@ nav a {
     height: 100dvh;
     overflow-y: auto;
     padding: 3rem 2.25rem 2.25rem calc(2.25rem + var(--gutter));
+    --peak: calc(2.25rem + var(--gutter) + var(--photo) / 2) calc(3rem + var(--photo) / 2);
     background: var(--panel);
     scrollbar-color: var(--line-strong) var(--panel);
   }
@@ -436,6 +483,12 @@ nav a {
 
       &.reached::before {
         border-color: var(--primary);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover::before {
+          border-color: var(--text);
+        }
       }
 
       &.active {
@@ -492,7 +545,8 @@ nav a {
 
 @media (prefers-reduced-motion: reduce) {
   .rail::before,
-  .rail::after {
+  .rail::after,
+  .bar {
     transition: none;
   }
 }

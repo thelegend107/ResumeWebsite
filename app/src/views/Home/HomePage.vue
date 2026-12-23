@@ -45,7 +45,7 @@ async function retry() {
   <div v-if="resume" class="layout">
     <a class="skip" href="#content" @click.prevent="content.focus()">Skip to resume</a>
     <SideBar :user="resume.user" :links="resume.links" :sections="sections" />
-    <main id="content" ref="content" tabindex="-1">
+    <main id="content" ref="content" class="arrives" tabindex="-1">
       <Profile v-if="has('about')" id="about" :user="resume.user" />
       <WorkExperience
         v-if="has('experience')"
@@ -119,8 +119,6 @@ async function retry() {
 }
 
 .layout {
-  animation: arrive 200ms var(--ease-out);
-
   main {
     display: grid;
     gap: var(--section-gap);
@@ -150,17 +148,7 @@ async function retry() {
   }
 }
 
-@keyframes arrive {
-  from {
-    opacity: 0.4;
-  }
-}
-
 @media print {
-  .layout {
-    animation: none;
-  }
-
   .layout main {
     display: block;
     max-width: none;
