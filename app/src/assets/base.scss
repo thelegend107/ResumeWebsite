@@ -1,9 +1,3 @@
-@property --primary {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #ba85ff;
-}
-
 :root {
   color-scheme: dark;
 
@@ -53,15 +47,10 @@
 :root[data-loved] {
   --primary: var(--love);
   --panel: var(--love-panel);
-  transition: --primary 320ms ease;
 }
 
-:root[data-switching-theme] *:not(.icon-swap > *) {
+:root[data-repainting] *:not(.icon-swap > *) {
   transition: none !important;
-}
-
-:root[data-switching-theme] {
-  transition: none;
 }
 
 @media screen {
