@@ -112,7 +112,7 @@ const print = () => window.print()
 </script>
 
 <template>
-  <header class="sidebar frame">
+  <header class="sidebar frame contours">
     <div class="identity">
       <div class="photo">
         <span v-if="isPhotoMissing" class="initials" aria-hidden="true">{{ initials }}</span>
@@ -300,6 +300,19 @@ nav a {
 @media screen and (max-width: 62.4375em) {
   .sidebar {
     display: contents;
+
+    &::before,
+    &::after {
+      grid-row: 1 / 3;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: var(--panel);
+    }
   }
 
   .identity {
@@ -308,7 +321,6 @@ nav a {
     align-items: center;
     gap: 1.25rem;
     padding: 2rem 1.25rem 1.25rem;
-    background: var(--panel);
 
     > :last-child {
       grid-column: 1 / -1;
@@ -323,7 +335,6 @@ nav a {
 
   .actions {
     padding: 0 1.25rem 1.5rem;
-    background: var(--panel);
   }
 
   nav {

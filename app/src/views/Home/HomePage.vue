@@ -66,7 +66,7 @@ async function retry() {
       <ContactBlock v-if="resume.user.email" :email="resume.user.email" :profiles="profiles" />
     </main>
   </div>
-  <main v-else class="centered frame" tabindex="-1">
+  <main v-else class="centered frame contours" tabindex="-1">
     <h1>The resume didn't load</h1>
     <p role="status">
       {{
@@ -107,6 +107,8 @@ async function retry() {
 
 @media screen and (max-width: 62.4375em) {
   .layout {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
 
