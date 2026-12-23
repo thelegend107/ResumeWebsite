@@ -9,7 +9,7 @@ const { name, description } = statusCode[status]
 </script>
 
 <template>
-  <main class="centered frame" tabindex="-1">
+  <main class="centered frame contours" tabindex="-1">
     <div v-if="status === 404" class="line" aria-hidden="true">
       <i></i><i></i><i></i><i class="stray"></i>
     </div>

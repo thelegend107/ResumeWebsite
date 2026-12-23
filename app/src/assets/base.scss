@@ -64,8 +64,38 @@
     --muted: color-mix(in oklab, white 74%, var(--panel));
     --line: color-mix(in oklab, white 24%, var(--panel));
     --line-strong: color-mix(in oklab, white 52%, var(--panel));
+    --contour: color-mix(in oklab, var(--accent) 20%, var(--panel));
     --primary: var(--accent);
     color: var(--text);
+  }
+
+  .contours {
+    --map: right top;
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--contour);
+      mask: url('./contours.svg') var(--map);
+      pointer-events: none;
+    }
+  }
+}
+
+@media screen and (max-width: 62.4375em) {
+  .contours {
+    --map: right -730px / 64rem;
+  }
+}
+
+@media screen and (max-width: 39.9375em) {
+  .contours {
+    --map: right -355px;
   }
 }
 

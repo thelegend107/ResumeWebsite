@@ -8,7 +8,7 @@ function socialLogin(social) {
 </script>
 
 <template>
-  <main class="centered frame" tabindex="-1">
+  <main class="centered frame contours" tabindex="-1">
     <h1>Log in</h1>
     <button class="btn" @click="socialLogin('aad')">
       <svg-icon type="mdi" :path="icons.microsoft" :size="controlIconSize" />

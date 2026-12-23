@@ -10,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <section class="contact frame">
+  <section class="contact frame contours">
     <div>
       <h2>Get in touch</h2>
       <p>
@@ -39,6 +39,7 @@ defineProps({
   padding: clamp(1.25rem, 5vw, 2.5rem);
   border-radius: 16px;
   background: var(--panel);
+  --map: right -495px / 60rem;
 }
 
 .contact h2 {
