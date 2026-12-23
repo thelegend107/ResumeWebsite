@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import SvgIcon from '@jamescoyle/vue-icon'
 import SocialStack from './SocialStack.vue'
 import IconSwap from './IconSwap.vue'
@@ -33,6 +33,12 @@ getGravatarUrl(props.user.email, 400)
 const initials = [props.user.firstName, props.user.lastName].map((x) => x?.[0]).join('')
 
 const active = ref(props.sections[0]?.id)
+const activeIndex = computed(() =>
+  Math.max(
+    0,
+    props.sections.findIndex((x) => x.id === active.value)
+  )
+)
 const chosen = ref(null)
 const CHOICE_HOLD_PX = 48
 let restingY = 0
@@ -133,12 +139,17 @@ const print = () => window.print()
       <SocialStack :links="links" />
     </div>
 
-    <nav ref="nav" aria-label="Sections">
+    <nav
+      ref="nav"
+      aria-label="Sections"
+      :style="{ '--stop': activeIndex, '--last-stop': Math.max(1, sections.length - 1) }"
+    >
+      <span class="rail" aria-hidden="true"></span>
       <router-link
-        v-for="section in sections"
+        v-for="(section, index) in sections"
         :key="section.id"
         :to="{ hash: '#' + section.id }"
-        :class="{ active: active === section.id }"
+        :class="{ active: active === section.id, reached: index <= activeIndex }"
         :aria-current="active === section.id ? 'location' : null"
         @click="choose(section.id)"
         >{{ section.label }}</router-link
@@ -253,6 +264,10 @@ const print = () => window.print()
   gap: 0.5rem;
 }
 
+.rail {
+  display: none;
+}
+
 nav a {
   color: var(--muted);
   font-weight: var(--weight-medium);
@@ -356,15 +371,77 @@ nav a {
     gap: 1.5rem;
   }
 
+  .name h1 {
+    font-size: 2.875rem;
+  }
+
   nav {
+    --row: 2.5rem;
+    --dot: 9px;
+    position: relative;
     display: grid;
 
     a {
-      padding: 0.45rem 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      height: var(--row);
+      padding-left: 1.75rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: var(--dot);
+        height: var(--dot);
+        border: 2px solid var(--line-strong);
+        border-radius: 50%;
+        background: var(--panel);
+        transition: border-color 200ms ease;
+      }
+
+      &.reached::before {
+        border-color: var(--primary);
+      }
 
       &.active {
         font-weight: var(--weight-bold);
       }
+    }
+  }
+
+  .rail {
+    display: block;
+    position: absolute;
+    top: calc(var(--row) / 2);
+    bottom: calc(var(--row) / 2);
+    left: calc(var(--dot) / 2 - 1px);
+    width: 2px;
+    background: var(--line);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background: var(--primary);
+      transition: transform 260ms var(--ease-out);
+    }
+
+    &::before {
+      inset: 0;
+      transform: scaleY(calc(var(--stop) / var(--last-stop)));
+      transform-origin: top;
+    }
+
+    &::after {
+      z-index: 1;
+      top: -6.5px;
+      left: -5.5px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      transform: translateY(calc(var(--stop) * var(--row)));
     }
   }
 
@@ -383,6 +460,13 @@ nav a {
   .photo .initials {
     width: 104px;
     height: 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail::before,
+  .rail::after {
+    transition: none;
   }
 }
 
