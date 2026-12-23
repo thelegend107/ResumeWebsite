@@ -34,25 +34,34 @@ const initials = [props.user.firstName, props.user.lastName].map((x) => x?.[0]).
 
 const active = ref(props.sections[0]?.id)
 const chosen = ref(null)
+const CHOICE_HOLD_PX = 48
+let restingY = 0
+let isGesturing = false
 
 function choose(id) {
   chosen.value = id
   active.value = id
+  isGesturing = false
 }
 
-function releaseChoice() {
-  chosen.value = null
+function startGesture() {
+  isGesturing = true
 }
 
 function updateActive() {
-  if (chosen.value) return
+  const { innerHeight: height, scrollY } = window
+  if (!isGesturing) restingY = scrollY
+  if (chosen.value && Math.abs(scrollY - restingY) <= CHOICE_HOLD_PX) return
 
-  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+  chosen.value = null
+
+  const remaining = document.documentElement.scrollHeight - height - scrollY
+  const readingLine = Math.min(scrollY + 72, height * 0.3)
+  const line = scrollY > 0 ? Math.max(readingLine, height - remaining) : readingLine
   const passed = props.sections.filter(
-    (x) => document.getElementById(x.id)?.getBoundingClientRect().top <= window.innerHeight * 0.3
+    (x) => document.getElementById(x.id)?.getBoundingClientRect().top <= line
   )
-  const current = atBottom && window.scrollY > 0 ? props.sections : passed
-  active.value = (current.at(-1) ?? props.sections[0])?.id
+  active.value = (passed.at(-1) ?? props.sections[0])?.id
 }
 
 // On phones the section bar scrolls sideways: keep the active link in view
@@ -72,13 +81,16 @@ watch(active, async () => {
 const scrollGestures = ['wheel', 'touchmove', 'pointerdown', 'keydown']
 
 onMounted(() => {
+  const linked = props.sections.find((x) => '#' + x.id === window.location.hash)
+  const isNewVisit = performance.getEntriesByType('navigation')[0]?.type === 'navigate'
+  if (linked && isNewVisit) choose(linked.id)
   updateActive()
-  scrollGestures.forEach((x) => window.addEventListener(x, releaseChoice, { passive: true }))
+  scrollGestures.forEach((x) => window.addEventListener(x, startGesture, { passive: true }))
   window.addEventListener('scroll', updateActive, { passive: true })
   window.addEventListener('resize', updateActive)
 })
 onUnmounted(() => {
-  scrollGestures.forEach((x) => window.removeEventListener(x, releaseChoice))
+  scrollGestures.forEach((x) => window.removeEventListener(x, startGesture))
   window.removeEventListener('scroll', updateActive)
   window.removeEventListener('resize', updateActive)
 })
