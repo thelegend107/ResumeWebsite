@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import CopyButton from '../../components/CopyButton.vue'
 import SideBar from '../../components/SideBar.vue'
 import Profile from '../../components/Profile.vue'
 import WorkExperience from '../../components/WorkExperience.vue'
@@ -62,9 +63,13 @@ async function retry() {
         id="certificates"
         :certificates="[...resume.certificates].sort(latestIssued)"
       />
-      <p v-if="email" class="closing">
-        Get in touch: <a :href="email.url">{{ resume.user.email }}</a>
-      </p>
+      <section v-if="email" class="closing">
+        <h2>Get in touch</h2>
+        <p>
+          <a :href="email.url">{{ resume.user.email }}</a>
+          <CopyButton :text="resume.user.email" label="Copy email address" />
+        </p>
+      </section>
     </main>
   </div>
   <main v-else class="centered" tabindex="-1">
@@ -107,7 +112,49 @@ async function retry() {
 }
 
 .closing {
-  display: none;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border-radius: 16px;
+  background: var(--primary);
+  color: var(--ground);
+
+  h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  a {
+    padding-block: 0.4rem;
+    color: inherit;
+    font-size: clamp(0.9375rem, 4.9vw, 1.75rem);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.01em;
+    text-decoration-thickness: 1px;
+    overflow-wrap: anywhere;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration-thickness: 3px;
+      }
+    }
+  }
+
+  :focus-visible {
+    outline-color: currentColor;
+  }
+
+  ::selection {
+    background: var(--ground);
+    color: var(--primary);
+  }
+
+  @media print {
+    display: none;
+  }
 }
 
 @media screen and (max-width: 62.4375em) {
@@ -117,18 +164,6 @@ async function retry() {
 
     main {
       order: 2;
-    }
-  }
-
-  .closing {
-    display: block;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-
-    a {
-      display: inline-block;
-      padding-block: 0.6rem;
-      font-weight: var(--weight-medium);
     }
   }
 }

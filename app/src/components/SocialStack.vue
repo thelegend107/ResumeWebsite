@@ -1,5 +1,6 @@
 <script setup>
 import SvgIcon from '@jamescoyle/vue-icon'
+import CopyButton from './CopyButton.vue'
 import { getProfileIcon, profileIconSize } from '../icons'
 
 defineProps({
@@ -12,7 +13,10 @@ const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').r
 <template>
   <ul class="social-stack">
     <li v-for="link in links" :key="link.id" :class="{ email: link.name === 'Email' }">
-      <a v-if="link.name === 'Email'" :href="link.url">{{ readableUrl(link.url) }}</a>
+      <template v-if="link.name === 'Email'">
+        <a :href="link.url">{{ readableUrl(link.url) }}</a>
+        <CopyButton :text="readableUrl(link.url)" label="Copy email address" />
+      </template>
       <a
         v-else
         class="icon"
@@ -39,7 +43,11 @@ const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').r
 }
 
 .email {
+  display: flex;
   flex-basis: 100%;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted);
 
   a {
     display: inline-flex;
@@ -77,6 +85,7 @@ const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').r
   }
 
   .email {
+    display: block;
     flex-basis: auto;
   }
 
