@@ -2,7 +2,7 @@
   display: block;
   height: 1rem;
   margin-bottom: 0.9rem;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--line);
   animation: skeleton-pulse 1.4s ease-in-out infinite alternate;
 
@@ -12,17 +12,27 @@
 
   &.heading {
     width: 9rem;
-    height: 1.75rem;
+    height: var(--type-heading);
     margin: 0 0 1.75rem;
   }
 
   + i.heading {
-    margin-top: 4.5rem;
+    margin-top: var(--section-gap);
+  }
+
+  &.statement {
+    height: calc(var(--type-statement) * 0.8);
+    margin-block: calc(var(--type-statement) * 0.25);
+    margin-bottom: calc(var(--type-statement) * 0.45);
+
+    + i.heading {
+      margin-top: calc(var(--section-gap) + var(--type-statement) * 0.25);
+    }
   }
 
   &.photo {
-    width: 104px;
-    height: 104px;
+    width: var(--photo);
+    height: var(--photo);
     margin-bottom: 1.5rem;
     border-radius: 50%;
   }
@@ -52,7 +62,7 @@
 
 .skeleton-main {
   position: relative;
-  max-width: 62rem;
+  max-width: var(--content-width);
   padding: 2.5rem 1.25rem;
 }
 
@@ -75,7 +85,7 @@
     align-content: start;
     align-items: center;
     column-gap: 1.25rem;
-    min-height: 24rem;
+    min-height: 23.5rem;
   }
 
   .skeleton i.photo {
@@ -83,11 +93,22 @@
   }
 }
 
+@media (min-width: 43.75em) {
+  .skeleton i.extra {
+    display: none;
+  }
+}
+
+@media (min-width: 43.75em) and (max-width: 62.4375em) {
+  .skeleton-side {
+    min-height: 16.75rem;
+  }
+}
+
 @media (min-width: 62.5em) {
   .skeleton {
-    --gutter: max(0px, (100vw - 90rem) / 2);
     display: grid;
-    grid-template-columns: calc(21rem + var(--gutter)) minmax(0, 1fr);
+    grid-template-columns: calc(var(--sidebar-width) + var(--gutter)) minmax(0, 1fr);
     min-height: 100vh;
   }
 
@@ -97,11 +118,6 @@
 
   .skeleton-main {
     padding: 4rem clamp(2.5rem, 6vw, 6rem);
-  }
-
-  .skeleton i.photo {
-    width: 144px;
-    height: 144px;
   }
 }
 

@@ -8,7 +8,7 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#1b1922" />
+    <meta name="theme-color" content="#0c1d2a" />
     <link rel="icon" href="/favicon.ico" />
     <title>Moe Ayoub - Full-Stack Engineer Resume</title>
     <meta property="og:type" content="profile" />
@@ -18,6 +18,12 @@
       content="Full-stack engineer with 5+ years of experience in .NET, React and SQL Server, now also building native Apple software."
     />
     <meta property="og:url" content="https://resume.thelegend107.com" />
+    <meta property="og:image" content="https://resume.thelegend107.com/card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Moe Ayoub, Full-Stack Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://resume.thelegend107.com/" />
     <link rel="preconnect" href="https://gravatar.com" />
     <link
       rel="preload"
@@ -39,7 +45,7 @@
         var theme = saved === 'light' || saved === 'dark' ? saved : system
         document.documentElement.dataset.theme = theme
         if (theme === 'light')
-          document.querySelector('meta[name="theme-color"]').content = '#f4f1f9'
+          document.querySelector('meta[name="theme-color"]').content = '#10283a'
         if (location.pathname !== '/') {
           document.documentElement.dataset.page = 'other'
           return
@@ -65,18 +71,20 @@
     <div id="app">
       <!-- Shown until the API answers; mirrors the page layout -->
       <div class="skeleton" role="status" aria-label="Loading resume">
-        <div class="skeleton-side">
+        <div class="skeleton-side frame">
           <i class="photo"></i><i class="name"></i><i class="short"></i>
         </div>
         <div class="skeleton-main">
           <p class="slow">Still loading. The server may be waking up.</p>
-          <i class="heading"></i><i></i><i></i><i></i><i class="short"></i><i class="heading"></i
-          ><i></i><i></i><i class="short"></i>
+          <i class="statement extra"></i><i class="statement extra"></i
+          ><i class="statement extra"></i><i class="statement"></i><i class="statement"></i
+          ><i class="statement"></i><i class="statement short"></i><i class="heading"></i><i></i
+          ><i></i><i class="short"></i>
         </div>
       </div>
     </div>
     <noscript>
-      <main class="centered">
+      <main class="centered frame contours">
         <h1>Moe Ayoub</h1>
         <p>This resume needs JavaScript to load. Turn it on and refresh the page.</p>
       </main>

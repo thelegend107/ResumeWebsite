@@ -63,7 +63,7 @@ export function displayDateRange(start, end) {
   const from = start ? displayDate(start) : ''
   const to = end ? displayDate(end) : 'Present'
 
-  return from ? from + ' – ' + to : to
+  return from ? from + ' - ' + to : to
 }
 
 export async function getUserInfo() {

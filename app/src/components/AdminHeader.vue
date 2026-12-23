@@ -66,7 +66,7 @@ header {
   margin-top: 1rem;
   position: absolute;
   border: 1px solid;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   width: 100%;
   display: flex;
   justify-content: center;

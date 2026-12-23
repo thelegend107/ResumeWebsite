@@ -11,7 +11,12 @@ defineProps({
   <section>
     <h2>Experience</h2>
     <ol class="timeline">
-      <li v-for="job in workExperiences" :key="job.id">
+      <li
+        v-for="job in workExperiences"
+        :key="job.id"
+        class="entry"
+        :class="{ current: !job.endDate }"
+      >
         <p class="dates">{{ displayDateRange(job.startDate, job.endDate) }}</p>
         <div>
           <h3>{{ job.title }}</h3>
@@ -116,9 +121,13 @@ defineProps({
   }
 }
 
+.current > .dates {
+  color: var(--text);
+  font-weight: var(--weight-medium);
+}
+
 .employer {
-  margin-top: 0.15rem;
-  color: var(--muted);
+  font-size: var(--type-lead);
   font-weight: var(--weight-medium);
 }
 
@@ -128,9 +137,6 @@ defineProps({
   }
 
   .timeline > li {
-    display: grid;
-    grid-template-columns: 10rem minmax(0, 1fr);
-    column-gap: 3.75rem;
     padding-left: 0;
 
     &::before {
@@ -140,10 +146,6 @@ defineProps({
     &::after {
       left: var(--rail);
     }
-  }
-
-  .dates {
-    padding-top: 0.1rem;
   }
 }
 
@@ -159,13 +161,20 @@ defineProps({
     }
   }
 
-  .dates {
+  .timeline .dates {
     float: right;
+    color: var(--muted);
+    font-weight: 400;
   }
 
   h3,
   .employer {
     display: inline;
+  }
+
+  .employer {
+    color: var(--muted);
+    font-size: inherit;
   }
 
   .employer::before {

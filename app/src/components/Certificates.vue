@@ -11,7 +11,7 @@ defineProps({
   <section>
     <h2>Certificates</h2>
     <ul class="rows">
-      <li v-for="cert in certificates" :key="cert.id">
+      <li v-for="cert in certificates" :key="cert.id" class="entry">
         <p class="dates">{{ cert.issueDate ? displayDate(cert.issueDate) : '' }}</p>
         <div>
           <h3>

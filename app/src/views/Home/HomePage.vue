@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import ContactBlock from '../../components/ContactBlock.vue'
 import SideBar from '../../components/SideBar.vue'
 import Profile from '../../components/Profile.vue'
 import WorkExperience from '../../components/WorkExperience.vue'
@@ -27,7 +28,7 @@ const sections = computed(() => {
   ].filter((x) => x.show)
 })
 
-const email = computed(() => resume.value?.links.find((x) => x.name === 'Email'))
+const profiles = computed(() => resume.value?.links.filter((x) => x.name !== 'Email') ?? [])
 
 const has = (id) => sections.value.some((x) => x.id === id)
 
@@ -44,7 +45,7 @@ async function retry() {
   <div v-if="resume" class="layout">
     <a class="skip" href="#content" @click.prevent="content.focus()">Skip to resume</a>
     <SideBar :user="resume.user" :links="resume.links" :sections="sections" />
-    <main id="content" ref="content" tabindex="-1">
+    <main id="content" ref="content" class="arrives" tabindex="-1">
       <Profile v-if="has('about')" id="about" :user="resume.user" />
       <WorkExperience
         v-if="has('experience')"
@@ -62,12 +63,10 @@ async function retry() {
         id="certificates"
         :certificates="[...resume.certificates].sort(latestIssued)"
       />
-      <p v-if="email" class="closing">
-        Get in touch: <a :href="email.url">{{ resume.user.email }}</a>
-      </p>
+      <ContactBlock v-if="resume.user.email" :email="resume.user.email" :profiles="profiles" />
     </main>
   </div>
-  <main v-else class="centered" tabindex="-1">
+  <main v-else class="centered frame contours" tabindex="-1">
     <h1>The resume didn't load</h1>
     <p role="status">
       {{
@@ -76,7 +75,7 @@ async function retry() {
           : "The server didn't answer. It may still be waking up."
       }}
     </p>
-    <button class="btn" :aria-disabled="isRetrying" @click="retry">
+    <button class="btn solid" :aria-disabled="isRetrying" @click="retry">
       {{ isRetrying ? 'Loading' : 'Try again' }}
     </button>
     <p>
@@ -91,8 +90,8 @@ async function retry() {
   top: 0.75rem;
   left: 0.75rem;
   z-index: 2;
-  padding: 0.6rem 1rem;
-  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-control);
   background: var(--text);
   color: var(--ground);
 
@@ -106,12 +105,10 @@ async function retry() {
   }
 }
 
-.closing {
-  display: none;
-}
-
 @media screen and (max-width: 62.4375em) {
   .layout {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
 
@@ -119,36 +116,31 @@ async function retry() {
       order: 2;
     }
   }
-
-  .closing {
-    display: block;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-
-    a {
-      display: inline-block;
-      padding-block: 0.6rem;
-      font-weight: var(--weight-medium);
-    }
-  }
 }
 
 .layout {
-  animation: arrive 200ms var(--ease-out);
-
   main {
     display: grid;
-    gap: 4.5rem;
-    max-width: 62rem;
+    gap: var(--section-gap);
+    max-width: var(--content-width);
     padding: 2.5rem 1.25rem 4rem;
+  }
+}
+
+@media screen and (min-width: 43.75em) and (max-width: 62.4375em) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    main {
+      grid-column: 1 / -1;
+    }
   }
 }
 
 @media screen and (min-width: 62.5em) {
   .layout {
-    --gutter: max(0px, (100vw - 90rem) / 2);
     display: grid;
-    grid-template-columns: calc(21rem + var(--gutter)) minmax(0, 1fr);
+    grid-template-columns: calc(var(--sidebar-width) + var(--gutter)) minmax(0, 1fr);
 
     main {
       padding: 4rem clamp(2.5rem, 6vw, 6rem) 6rem;
@@ -156,17 +148,7 @@ async function retry() {
   }
 }
 
-@keyframes arrive {
-  from {
-    opacity: 0.4;
-  }
-}
-
 @media print {
-  .layout {
-    animation: none;
-  }
-
   .layout main {
     display: block;
     max-width: none;
