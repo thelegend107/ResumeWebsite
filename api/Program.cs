@@ -25,7 +25,6 @@ var host = new HostBuilder()
         services.ConfigureFunctionsApplicationInsights();
 
         services.AddScoped((s) => new UserService(DbContextInit()));
-        services.AddScoped((s) => new AddressService(DbContextInit()));
         services.AddScoped((s) => new EducationService(DbContextInit()));
         services.AddScoped((s) => new WorkExperienceService(DbContextInit()));
         services.AddScoped((s) => new SkillService(DbContextInit()));
