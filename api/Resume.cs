@@ -5,8 +5,6 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using ResumeAPI.Models;
 using System.Net;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using Thelegend107.Data.Lib.Entities;
 using Thelegend107.Data.Lib.Services;
 
@@ -16,7 +14,6 @@ namespace ResumeAPI
     {
         private readonly ILogger _logger;
         private readonly UserService _userService;
-        private readonly AddressService _addressService;
         private readonly EducationService _educationService;
         private readonly WorkExperienceService _workExperienceService;
         private readonly SkillService _skillService;
@@ -27,7 +24,6 @@ namespace ResumeAPI
         public Resume
         (
             UserService userService,
-            AddressService addressService,
             EducationService educationService,
             WorkExperienceService workExperienceService,
             SkillService skillService,
@@ -37,18 +33,13 @@ namespace ResumeAPI
         )
         {
             _userService = userService;
-            _addressService = addressService;
             _educationService = educationService;
             _workExperienceService = workExperienceService;
             _skillService = skillService;
             _certificateService = certificateService;
             _linkService = linkService;
             _logger = loggerFactory.CreateLogger<Resume>();
-            _jsonObjectSerializer = new JsonObjectSerializer(new JsonSerializerOptions
-            {
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-                WriteIndented = true,
-            });
+            _jsonObjectSerializer = new JsonObjectSerializer(PublicJson.Options);
         }
 
         [Function("GetUserResume")]
@@ -80,16 +71,14 @@ namespace ResumeAPI
             if (model.User == null)
                 return null;
 
-            Task<Address?> addressTask = _addressService.RetrieveAddressById(model.User.AddressId);
             Task<IEnumerable<Education>> educationsTask = _educationService.RetrieveEducations(model.User.Id);
             Task<IEnumerable<WorkExperience>> workExperiencesTask = _workExperienceService.RetrieveWorkExperiences(model.User.Id);
             Task<IEnumerable<Skill>> skillsTask = _skillService.RetrieveSkills(model.User.Id);
             Task<IEnumerable<Certificate>> certificatesTask = _certificateService.RetrieveCertifcates(model.User.Id);
             Task<IEnumerable<Link>> linksTask = _linkService.RetrieveLinks(model.User.Id);
 
-            Task.WaitAll(addressTask, educationsTask, workExperiencesTask, skillsTask, certificatesTask, linksTask);
+            Task.WaitAll(educationsTask, workExperiencesTask, skillsTask, certificatesTask, linksTask);
 
-            model.Address = addressTask.Result;
             model.Educations = educationsTask.Result;
             model.WorkExperiences = workExperiencesTask.Result;
             model.Skills = skillsTask.Result;

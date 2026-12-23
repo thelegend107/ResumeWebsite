@@ -5,7 +5,6 @@ namespace ResumeAPI.Models
     public class ResumeModel
     {
         public User? User { get; set; }
-        public Address? Address { get; set; }
         public IEnumerable<Education> Educations { get; set; } = new List<Education>();
         public IEnumerable<WorkExperience> WorkExperiences { get; set; } = new List<WorkExperience>();
         public IEnumerable<Skill> Skills { get; set; } = new List<Skill>();
