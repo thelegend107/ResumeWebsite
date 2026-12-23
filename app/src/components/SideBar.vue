@@ -383,7 +383,7 @@ nav a {
   }
 
   .name h1 {
-    font-size: 2.875rem;
+    font-size: var(--type-name);
   }
 
   nav {

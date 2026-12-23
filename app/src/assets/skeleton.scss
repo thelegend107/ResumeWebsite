@@ -12,21 +12,21 @@
 
   &.heading {
     width: 9rem;
-    height: 1.75rem;
+    height: var(--type-heading);
     margin: 0 0 1.75rem;
   }
 
   + i.heading {
-    margin-top: 4.5rem;
+    margin-top: var(--section-gap);
   }
 
   &.statement {
     height: calc(var(--type-statement) * 0.8);
     margin-block: calc(var(--type-statement) * 0.25);
-    margin-bottom: calc(var(--type-statement) * 0.5);
+    margin-bottom: calc(var(--type-statement) * 0.45);
 
     + i.heading {
-      margin-top: calc(4.5rem + var(--type-statement) * 0.25);
+      margin-top: calc(var(--section-gap) + var(--type-statement) * 0.25);
     }
   }
 

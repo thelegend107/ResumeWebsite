@@ -11,7 +11,7 @@ defineProps({
   <section>
     <h2>Experience</h2>
     <ol class="timeline">
-      <li v-for="job in workExperiences" :key="job.id">
+      <li v-for="job in workExperiences" :key="job.id" :class="{ current: !job.endDate }">
         <p class="dates">{{ displayDateRange(job.startDate, job.endDate) }}</p>
         <div>
           <h3>{{ job.title }}</h3>
@@ -116,6 +116,11 @@ defineProps({
   }
 }
 
+.current > .dates {
+  color: var(--text);
+  font-weight: var(--weight-medium);
+}
+
 .employer {
   margin-top: 0.15rem;
   font-size: var(--type-lead);
@@ -159,8 +164,10 @@ defineProps({
     }
   }
 
-  .dates {
+  .timeline .dates {
     float: right;
+    color: var(--muted);
+    font-weight: 400;
   }
 
   h3,

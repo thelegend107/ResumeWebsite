@@ -121,7 +121,7 @@ async function retry() {
 
   main {
     display: grid;
-    gap: 4.5rem;
+    gap: var(--section-gap);
     max-width: 62rem;
     padding: 2.5rem 1.25rem 4rem;
   }
