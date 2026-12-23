@@ -4,6 +4,7 @@ import SvgIcon from '@jamescoyle/vue-icon'
 import SocialStack from './SocialStack.vue'
 import IconSwap from './IconSwap.vue'
 import { controlIconSize, icons } from '../icons'
+import { repaintFrom } from '../reveal'
 import { theme, toggleTheme } from '../theme'
 import { getGravatarUrl, getUserInfo } from '../utils'
 
@@ -17,7 +18,13 @@ const fullName = props.user.firstName + ' ' + props.user.lastName
 
 // Special Request :*
 const loved = ref(false)
-watch(loved, (isLoved) => document.documentElement.toggleAttribute('data-loved', isLoved))
+
+function toggleLove(event) {
+  repaintFrom(event, () => {
+    loved.value = !loved.value
+    document.documentElement.toggleAttribute('data-loved', loved.value)
+  })
+}
 
 const userLogin = ref(null)
 getUserInfo()
@@ -122,7 +129,7 @@ const print = () => window.print()
           :class="{ loved }"
           aria-label="Love"
           :aria-pressed="loved"
-          @click="loved = !loved"
+          @click="toggleLove"
         >
           <IconSwap
             :from="icons.heartOutline"
@@ -237,6 +244,10 @@ const print = () => window.print()
   @media (prefers-reduced-motion: no-preference) {
     &:active > span {
       transform: scale(0.9);
+    }
+
+    &.loved > span {
+      animation: heartbeat 700ms ease-in-out 200ms;
     }
   }
 }
@@ -467,6 +478,18 @@ nav a {
   .rail::before,
   .rail::after {
     transition: none;
+  }
+}
+
+@keyframes heartbeat {
+  15%,
+  45% {
+    transform: scale(1.3);
+  }
+
+  30%,
+  60% {
+    transform: scale(1);
   }
 }
 
