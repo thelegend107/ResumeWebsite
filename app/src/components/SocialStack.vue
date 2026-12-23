@@ -6,8 +6,7 @@ defineProps({
   links: { type: Array, required: true }
 })
 
-const readableUrl = (url) =>
-  url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').replace(/\/$/, '')
+const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').replace(/\/$/, '')
 </script>
 
 <template>

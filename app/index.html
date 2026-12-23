@@ -1,28 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="description" content="Moe Ayoub's detailed professional online resume. Including skills and work experiences.">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#1b1922">
-    <link rel="icon" href="/favicon.ico">
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Moe Ayoub's detailed professional online resume. Including skills and work experiences."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#1b1922" />
+    <link rel="icon" href="/favicon.ico" />
     <title>Moe Ayoub - Online Resume</title>
-    <meta property="og:type" content="profile">
-    <meta property="og:title" content="Moe Ayoub - Online Resume">
-    <meta property="og:description" content="Moe Ayoub's detailed professional online resume. Including skills and work experiences.">
-    <meta property="og:url" content="https://resume.thelegend107.com">
-    <link rel="preconnect" href="https://gravatar.com">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2">
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Moe Ayoub - Online Resume" />
+    <meta
+      property="og:description"
+      content="Moe Ayoub's detailed professional online resume. Including skills and work experiences."
+    />
+    <meta property="og:url" content="https://resume.thelegend107.com" />
+    <link rel="preconnect" href="https://gravatar.com" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2"
+    />
     <script>
       // Set the theme before first paint so the page never flashes the wrong one
-      (function () {
+      ;(function () {
         var saved = null
-        try { saved = localStorage.getItem('theme') } catch (e) { /* storage blocked */ }
+        try {
+          saved = localStorage.getItem('theme')
+        } catch (e) {
+          /* storage blocked */
+        }
         var system = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
         var theme = saved === 'light' || saved === 'dark' ? saved : system
         document.documentElement.dataset.theme = theme
-        if (theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#f4f1f9'
+        if (theme === 'light')
+          document.querySelector('meta[name="theme-color"]').content = '#f4f1f9'
         if (location.pathname !== '/') {
           document.documentElement.dataset.page = 'other'
           return
@@ -36,14 +53,26 @@
         document.head.appendChild(preload)
       })()
     </script>
-    <noscript><style>.skeleton { display: none !important }</style></noscript>
+    <noscript
+      ><style>
+        .skeleton {
+          display: none !important;
+        }
+      </style></noscript
+    >
   </head>
   <body>
     <div id="app">
       <!-- Shown until the API answers; mirrors the page layout -->
       <div class="skeleton" role="status" aria-label="Loading resume">
-        <div class="skeleton-side"><i class="photo"></i><i class="name"></i><i class="short"></i></div>
-        <div class="skeleton-main"><p class="slow">Still loading. The server may be waking up.</p><i class="heading"></i><i></i><i></i><i></i><i class="short"></i><i class="heading"></i><i></i><i></i><i class="short"></i></div>
+        <div class="skeleton-side">
+          <i class="photo"></i><i class="name"></i><i class="short"></i>
+        </div>
+        <div class="skeleton-main">
+          <p class="slow">Still loading. The server may be waking up.</p>
+          <i class="heading"></i><i></i><i></i><i></i><i class="short"></i><i class="heading"></i
+          ><i></i><i></i><i class="short"></i>
+        </div>
       </div>
     </div>
     <noscript>

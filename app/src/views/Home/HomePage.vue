@@ -68,7 +68,11 @@ async function retry() {
   <main v-else class="centered" tabindex="-1">
     <h1>The resume didn't load</h1>
     <p role="status">
-      {{ isRetrying ? 'Asking the server again.' : "The server didn't answer. It may still be waking up." }}
+      {{
+        isRetrying
+          ? 'Asking the server again.'
+          : "The server didn't answer. It may still be waking up."
+      }}
     </p>
     <button class="btn" :disabled="isRetrying" @click="retry">
       {{ isRetrying ? 'Loading' : 'Try again' }}
