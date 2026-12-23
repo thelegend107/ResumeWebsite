@@ -24,7 +24,8 @@
   --sidebar-width: 21rem;
   --content-width: 62rem;
   --gutter: max(0px, (100vw - var(--sidebar-width) - var(--content-width)) / 2);
-  --photo: clamp(5.25rem, 26.5vw, 6.5rem);
+  --photo: 6.5rem;
+  --contour-strength: 20%;
 
   --radius-surface: 16px;
   --radius-control: 10px;
@@ -59,6 +60,7 @@
   --accent: #ffc4ce;
   --primary: var(--love);
   --panel: var(--love-panel);
+  --contour-strength: 14%;
 }
 
 :root[data-repainting] *:not(.icon-swap > *) {
@@ -72,7 +74,7 @@
     --muted: color-mix(in oklab, white 74%, var(--panel));
     --line: color-mix(in oklab, white 24%, var(--panel));
     --line-strong: color-mix(in oklab, white 52%, var(--panel));
-    --contour: color-mix(in oklab, var(--accent) 20%, var(--panel));
+    --contour: color-mix(in oklab, var(--accent) var(--contour-strength), var(--panel));
     --primary: var(--accent);
     color: var(--text);
   }
@@ -152,6 +154,12 @@
 @media (min-width: 43.75em) {
   :root {
     --section-gap: 4.5rem;
+  }
+}
+
+@media (max-width: 22.4375em) {
+  :root {
+    --photo: 5.25rem;
   }
 }
 
