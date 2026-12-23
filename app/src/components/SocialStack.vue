@@ -63,8 +63,8 @@ const readableUrl = (url) => url.replace(/^(https?:\/\/(www\.)?|mailto:)/, '').r
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-left: -10px;
-  margin-right: 10px;
+  margin-left: -13px;
+  margin-right: 13px;
   border-radius: 10px;
   color: var(--text);
 
