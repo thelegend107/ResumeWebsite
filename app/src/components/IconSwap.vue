@@ -25,7 +25,7 @@ defineProps({
     grid-area: 1 / 1;
     transition:
       opacity 160ms ease,
-      transform var(--swap-duration, 200ms) var(--swap-ease, var(--ease-out));
+      transform var(--swap-duration, 200ms) var(--ease-out);
   }
 
   &:not(.swapped) > :last-child,
