@@ -4,7 +4,6 @@ import {
     mdiHome,
     mdiLoginVariant,
     mdiLogoutVariant,
-    mdiMenu,
     mdiKey,
     mdiHeart,
     mdiHeartOutline,
@@ -38,29 +37,29 @@ import {
     mdiVuejs,
     mdiTools,
     mdiFileCertificate,
-    mdiChevronRight,
-    mdiChevronLeft,
+    mdiPrinter,
+    mdiWeatherNight,
+    mdiWeatherSunny,
     mdiLanguageTypescript,
     mdiTailwind,
     mdiReact
 } from '@mdi/js'
 
-export const headerIconSize = 35
-export const iconSize = 25
+export const iconSize = 20
 
 export const monthNames = [
-    'JAN',
-    'FEB',
-    'MAR',
-    'APR',
-    'MAY',
-    'JUNE',
-    'JULY',
-    'AUG',
-    'SEPT',
-    'OCT',
-    'NOV',
-    'DEC'
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec'
 ]
 
 export const statusCode = {
@@ -90,7 +89,8 @@ export function displayAddress(obj) {
           addressArray.push(obj.address1); */
     if (obj.address2) addressArray.push(obj.address2)
     if (obj.city || obj.state) addressArray.push((obj.city + ' ' + obj.state.stateCode).trim())
-    if (obj.country) addressArray.push(obj.country.ISO2)
+    // The API's JSON serializer turns ISO2 into isO2
+    if (obj.country?.isO2) addressArray.push(obj.country.isO2)
 
     return addressArray.join(', ')
 }
@@ -105,6 +105,14 @@ export function displayDate(string) {
     displayDate += monthNames[month] + ' ' + year
 
     return displayDate
+}
+
+// A missing end date means the job or degree is ongoing
+export function displayDateRange(start, end) {
+    const from = start ? displayDate(start) : ''
+    const to = end ? displayDate(end) : 'Present'
+
+    return from ? from + ' – ' + to : to
 }
 
 export async function getUserInfo() {
@@ -123,25 +131,6 @@ export function getGravatarProfilePic(email, size = 250) {
     return url
 }
 
-export function showIconName(name) {
-    let showName = name.trim().toLowerCase()
-
-    switch (showName) {
-        case '.net':
-            return ''
-        case '.net framework':
-            return 'Framework'
-        case 'c':
-            return ''
-        case 'c++':
-            return ''
-        case 'c#':
-            return ''
-        default:
-            return name
-    }
-}
-
 export function getIconPath(name) {
     let path = null
     switch (name.trim().toLowerCase()) {
@@ -154,11 +143,14 @@ export function getIconPath(name) {
         case 'certificate':
             path = mdiFileCertificate
             break
-        case 'chevronright':
-            path = mdiChevronRight
+        case 'print':
+            path = mdiPrinter
             break
-        case 'chevronleft':
-            path = mdiChevronLeft
+        case 'dark':
+            path = mdiWeatherNight
+            break
+        case 'light':
+            path = mdiWeatherSunny
             break
         case 'key':
             path = mdiKey
@@ -171,9 +163,6 @@ export function getIconPath(name) {
             break
         case 'logoutvariant':
             path = mdiLogoutVariant
-            break
-        case 'menu':
-            path = mdiMenu
             break
         case 'home':
             path = mdiHome
@@ -310,15 +299,6 @@ export function getIconPath(name) {
     }
 
     return path
-}
-
-export function scrollMeTo(refName) {
-    let element = document.getElementById(refName)
-    let top = element.offsetTop
-    window.scrollTo({
-        top: top - 73.008,
-        behavior: 'smooth'
-    })
 }
 
 export function uniqueArray(a) {

@@ -38,6 +38,12 @@ header {
     display: flex;
     justify-content: end;
     gap: 10px;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--line);
+
+    a {
+        display: flex;
+    }
 
     img {
         display: flex;
