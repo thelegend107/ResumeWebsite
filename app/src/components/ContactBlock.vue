@@ -1,0 +1,97 @@
+<script setup>
+import SvgIcon from '@jamescoyle/vue-icon'
+import CopyButton from './CopyButton.vue'
+import { controlIconSize, getProfileIcon } from '../icons'
+
+defineProps({
+  email: { type: String, required: true },
+  profiles: { type: Array, required: true }
+})
+</script>
+
+<template>
+  <section class="contact frame">
+    <div>
+      <h2>Get in touch</h2>
+      <p>
+        <a :href="'mailto:' + email">{{ email }}</a>
+        <CopyButton :text="email" label="Copy email address" />
+      </p>
+    </div>
+    <ul v-if="profiles.length">
+      <li v-for="profile in profiles" :key="profile.id">
+        <a :href="profile.url" target="_blank" rel="noopener noreferrer">
+          <svg-icon type="mdi" :path="getProfileIcon(profile.name)" :size="controlIconSize" />
+          {{ profile.name }}
+        </a>
+      </li>
+    </ul>
+  </section>
+</template>
+
+<style lang="scss" scoped>
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.contact h2 {
+  margin-bottom: 0.5rem;
+}
+
+p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  a {
+    padding-block: 0.4rem;
+    font-size: clamp(0.9375rem, 4.9vw, 1.5rem);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.01em;
+    text-decoration-color: var(--primary);
+    overflow-wrap: anywhere;
+  }
+}
+
+a {
+  color: var(--text);
+  transition: color 140ms ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--primary);
+    }
+  }
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+}
+
+@media print {
+  .contact {
+    display: none;
+  }
+}
+</style>

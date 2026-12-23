@@ -81,7 +81,7 @@ button {
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
   background: var(--text);
-  color: var(--ground);
+  color: var(--panel);
   font-size: var(--type-meta);
   font-weight: var(--weight-medium);
   white-space: nowrap;
